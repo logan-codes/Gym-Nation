@@ -1,0 +1,196 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import Image from "next/image"
+import { motion, AnimatePresence } from "framer-motion"
+import { Menu, X } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Content", href: "#content" },
+  { label: "Programs", href: "#programs" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
+]
+
+export function Navbar() {
+  const [scrolled, setScrolled] = React.useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  // Close menu on escape
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+          scrolled ? "glass py-2.5 shadow-2xl" : "bg-transparent py-4",
+        )}
+        role="banner"
+      >
+        <nav
+          className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10"
+          aria-label="Main navigation"
+        >
+          {/* Logo */}
+          <Link
+            href="/"
+            className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label="Gym Nation home"
+          >
+            <div className="relative flex items-center justify-center">
+              <Image
+                src="/images/logo.png"
+                alt="Gym Nation Crown Logo"
+                width={48}
+                height={48}
+                priority
+                unoptimized
+                className="h-11 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <span className="font-display text-2xl font-600 tracking-wider text-gold-gradient">
+              THE GYM NATION
+            </span>
+          </Link>
+
+          {/* Desktop nav */}
+          <ul className="hidden items-center gap-8 lg:flex" role="list">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="eyebrow text-foreground/70 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* CTA + hamburger */}
+          <div className="flex items-center gap-4">
+            <Button
+              asChild
+              className="hidden bg-gold text-background-alt font-semibold hover:bg-gold-light lg:inline-flex"
+            >
+              <Link href="#contact">Join Now</Link>
+            </Button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="flex size-10 items-center justify-center rounded-md text-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="fixed inset-y-0 right-0 z-40 w-80 glass border-l border-gold/15 flex flex-col pt-8 pb-10 px-8"
+          >
+            <div className="flex items-center justify-between border-b border-gold/15 pb-6">
+              <div className="flex items-center gap-2.5">
+                <Image
+                  src="/images/logo.png"
+                  alt="Gym Nation Crown Logo"
+                  width={36}
+                  height={36}
+                  unoptimized
+                  className="h-8 w-auto object-contain"
+                />
+                <span className="font-display text-lg font-600 text-gold-gradient">
+                  THE GYM NATION
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+                className="flex size-9 items-center justify-center rounded-md text-foreground transition-colors hover:text-gold"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <ul className="mt-8 flex flex-col gap-6" role="list">
+              {navLinks.map((link, i) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.06 }}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="font-display text-2xl font-light text-foreground/80 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+            <div className="mt-auto">
+              <Button
+                asChild
+                className="w-full bg-gold text-background-alt font-semibold hover:bg-gold-light"
+              >
+                <Link href="#contact" onClick={() => setMenuOpen(false)}>
+                  Join Now
+                </Link>
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile menu backdrop */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 z-30 bg-background/60 backdrop-blur-sm lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
