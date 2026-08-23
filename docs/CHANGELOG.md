@@ -5,6 +5,22 @@ Format: `## [version] — YYYY-MM-DD`
 
 ---
 
+## [0.2.0] — 2026-08-24
+
+### Added
+- **Trichy Location & Maps**: Updated official gym address to `No.30,31, Aruna Nagar, Puthur, Bharthi Nagar, Tiruchirappalli, Tamil Nadu 620017` and integrated direct Google Maps link (`https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8`) with quick navigation badges.
+- **Social Media Links**: Integrated Coach Dharun's official YouTube channel (`https://www.youtube.com/c/COACHDHARUN`) and Instagram (`@gym_nation_trichy_puthur`).
+- **Interactive Calculators Suite** (`components/sections/calculators-section.tsx`):
+  - **BMI Calculator**: Metric & Imperial units, live animated WHO classification gauge, ideal body weight range calculation, personalized fitness advice.
+  - **Diet & Macro Calculator**: Mifflin-St Jeor TDEE calculation, goal customization (fat loss / recomp / bulking), daily protein, carbs, and fat gram breakdown, hydration targets, and meal frequency guidelines.
+- **Dedicated Session Booking Page** (`app/book/page.tsx` & `components/booking/booking-form.tsx`):
+  - Online & Offline (In-Gym at Puthur studio) session selection.
+  - Goal selection, Coach Dharun / Senior Trainer selection, date & time slot picker.
+  - Interactive ticket generator with instant WhatsApp pre-filled booking confirmation and calendar invite (.ics) download.
+- **SEO & Metadata**: Updated OpenGraph, description, and keywords with Tiruchirappalli, Coach Dharun, and Gym Nation Puthur context.
+
+---
+
 ## [0.1.0] — 2026-08-20
 
 ### Added

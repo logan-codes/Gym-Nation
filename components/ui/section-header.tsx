@@ -35,7 +35,7 @@ export function SectionHeader({
       <h2
         id={id}
         className={cn(
-          "font-display text-4xl font-light leading-tight tracking-tight text-foreground lg:text-5xl",
+          "font-display text-4xl font-black leading-none tracking-tight text-foreground lg:text-5xl",
           titleClassName,
         )}
       >

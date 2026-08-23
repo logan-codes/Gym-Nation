@@ -25,7 +25,7 @@ const programs = [
     eyebrow: "Transformation",
     name: "Body Recomposition",
     description:
-      "Simultaneous fat loss and muscle gain using Alex&apos;s signature dual-phase nutrition and training protocol.",
+      "Simultaneous fat loss and muscle gain using Coach Dharun&apos;s signature dual-phase nutrition and training protocol.",
     duration: "16 weeks",
     groupSize: "Small group (6)",
     level: "Intermediate",
@@ -100,8 +100,8 @@ export function ProgramsSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <SectionHeader
           eyebrow="Programs & Services"
-          title="Choose Your Path"
-          subtitle="Every programme is designed around one principle: sustainable results through intelligent training and honest coaching."
+          title="Choose Your Battlefield"
+          subtitle="Every program is built around one truth: results come from intelligent training and brutal consistency."
           id="programs-heading"
         />
 
@@ -129,7 +129,7 @@ export function ProgramsSection() {
                 )}
 
                 <p className="eyebrow text-gold-muted">{eyebrow}</p>
-                <h3 className="mt-2 font-display text-2xl font-light leading-tight text-foreground">
+                <h3 className="mt-2 font-display text-2xl font-black uppercase leading-tight text-foreground">
                   {name}
                 </h3>
                 <p
@@ -161,8 +161,8 @@ export function ProgramsSection() {
                     variant="ghost"
                     className="group/btn -ml-2 px-2 py-1 font-sans text-xs text-gold-muted hover:text-gold hover:bg-gold/5"
                   >
-                    <Link href="#contact" className="flex items-center gap-1.5">
-                      Enquire
+                    <Link href="/book" className="flex items-center gap-1.5">
+                      Book Program
                       <ArrowRight
                         size={12}
                         className="transition-transform duration-200 group-hover/btn:translate-x-1"
@@ -185,9 +185,9 @@ export function ProgramsSection() {
           <Button
             asChild
             size="lg"
-            className="bg-gold px-10 font-sans font-semibold text-background-alt hover:bg-gold-light"
+            className="bg-gold px-10 font-sans font-semibold text-background-alt hover:bg-gold-light shadow-[0_0_20px_rgba(212,175,55,0.25)]"
           >
-            <Link href="#contact">Book a Free Consultation</Link>
+            <Link href="/book">Book Session with Coach Dharun</Link>
           </Button>
         </motion.div>
       </div>

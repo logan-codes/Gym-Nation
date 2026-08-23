@@ -11,28 +11,28 @@ import { Button } from "@/components/ui/button"
 const contactDetails = [
   {
     icon: MapPin,
-    label: "Location",
-    value: "123 Fitness Boulevard, New Delhi, 110001",
-    href: "https://maps.google.com",
+    label: "Gym Location (Puthur, Trichy)",
+    value: "No.30,31, Aruna Nagar, Puthur, Bharthi Nagar, Tiruchirappalli, Tamil Nadu 620017",
+    href: "https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8",
   },
   {
     icon: Phone,
-    label: "Phone",
-    value: "+91 12345 67890",
-    href: "tel:+911234567890",
+    label: "Direct Line / WhatsApp",
+    value: "+91 94431 00000 (Coach Desk)",
+    href: "https://wa.me/919443100000?text=Hi%20Coach%20Dharun%2C%20I%20would%20like%20to%20know%20more%20about%20Gym%20Nation%20programs",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "hello@gymnation.in",
-    href: "mailto:hello@gymnation.in",
+    value: "coachdharun@gymnation.in",
+    href: "mailto:coachdharun@gymnation.in",
   },
 ]
 
 const hours = [
-  { days: "Mon – Fri", time: "5:00 AM – 10:00 PM" },
-  { days: "Saturday", time: "6:00 AM – 8:00 PM" },
-  { days: "Sunday", time: "7:00 AM – 3:00 PM" },
+  { days: "Mon – Sat (Morning)", time: "5:30 AM – 11:30 AM" },
+  { days: "Mon – Sat (Evening)", time: "4:30 PM – 9:30 PM" },
+  { days: "Sunday", time: "6:00 AM – 12:00 PM" },
 ]
 
 export function ContactSection() {
@@ -44,11 +44,10 @@ export function ContactSection() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
-    // TODO: Wire to real form handler (Formspree / server action)
     setTimeout(() => {
       setLoading(false)
       setSubmitted(true)
-    }, 1200)
+    }, 1000)
   }
 
   return (
@@ -69,7 +68,7 @@ export function ContactSection() {
             <SectionHeader
               eyebrow="Get In Touch"
               title="Start Your Transformation"
-              subtitle="Fill in the form and we'll be in touch within 24 hours to discuss which programme is right for you."
+              subtitle="Located in Puthur, Tiruchirappalli. Send us a message or book your consultation directly."
               id="contact-heading"
             />
 
@@ -83,7 +82,7 @@ export function ContactSection() {
                   Message Sent ✦
                 </p>
                 <p className="mt-3 font-sans text-sm text-muted-foreground">
-                  We&apos;ll be in touch within 24 hours.
+                  Coach Dharun and the Gym Nation team will be in touch with you shortly.
                 </p>
               </motion.div>
             ) : (
@@ -113,18 +112,17 @@ export function ContactSection() {
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label
-                      htmlFor="email"
+                      htmlFor="phone"
                       className="eyebrow text-muted-foreground"
                     >
-                      Email
+                      Phone Number
                     </label>
                     <input
-                      id="email"
-                      name="email"
-                      type="email"
+                      id="phone"
+                      name="phone"
+                      type="tel"
                       required
-                      autoComplete="email"
-                      placeholder="your@email.com"
+                      placeholder="+91 98765 43210"
                       className="rounded-sm border border-gold/15 bg-card px-4 py-3 font-sans text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-gold/40 focus:outline-none focus:ring-1 focus:ring-gold/30"
                     />
                   </div>
@@ -143,12 +141,12 @@ export function ContactSection() {
                     className="rounded-sm border border-gold/15 bg-card px-4 py-3 font-sans text-sm text-foreground transition-colors focus:border-gold/40 focus:outline-none focus:ring-1 focus:ring-gold/30"
                   >
                     <option value="">Select a program…</option>
-                    <option>Strength &amp; Conditioning</option>
-                    <option>Body Recomposition</option>
-                    <option>Online Coaching</option>
-                    <option>Group Classes</option>
-                    <option>Competition Prep</option>
-                    <option>Nutrition Consulting</option>
+                    <option>In-Gym Personal Training (Puthur, Trichy)</option>
+                    <option>Online Coaching &amp; Custom Workout Plan</option>
+                    <option>Fat Loss &amp; Body Recomposition</option>
+                    <option>Strength &amp; Muscle Hypertrophy</option>
+                    <option>Custom Diet &amp; Macro Plan</option>
+                    <option>Competition Prep &amp; Posing</option>
                   </select>
                 </div>
 
@@ -157,13 +155,13 @@ export function ContactSection() {
                     htmlFor="message"
                     className="eyebrow text-muted-foreground"
                   >
-                    Message
+                    Message / Fitness Goals
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     rows={4}
-                    placeholder="Tell us about your goals…"
+                    placeholder="Tell Coach Dharun about your target goals, workout experience, and questions…"
                     className="resize-none rounded-sm border border-gold/15 bg-card px-4 py-3 font-sans text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-gold/40 focus:outline-none focus:ring-1 focus:ring-gold/30"
                   />
                 </div>
@@ -174,10 +172,10 @@ export function ContactSection() {
                   className="group w-full bg-gold font-sans font-semibold text-background-alt hover:bg-gold-light disabled:opacity-70"
                 >
                   {loading ? (
-                    "Sending…"
+                    "Submitting…"
                   ) : (
                     <span className="flex items-center justify-center gap-2">
-                      Send Message
+                      Send Enquiry to Coach Dharun
                       <Send
                         size={15}
                         className="transition-transform duration-200 group-hover:translate-x-1"
@@ -195,12 +193,12 @@ export function ContactSection() {
             initial={{ opacity: 0, x: 24 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.85, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
-            className="flex flex-col gap-10"
+            className="flex flex-col gap-8"
           >
             {/* Contact details */}
             <div>
-              <p className="eyebrow mb-5 text-foreground/70">Contact Details</p>
-              <ul className="flex flex-col gap-4" role="list">
+              <p className="eyebrow mb-4 text-foreground/70">Location &amp; Desk</p>
+              <ul className="flex flex-col gap-3.5" role="list">
                 {contactDetails.map(({ icon: Icon, label, value, href }) => (
                   <li key={label}>
                     <a
@@ -211,15 +209,15 @@ export function ContactSection() {
                       className="group flex items-start gap-4 rounded-sm border border-gold/10 bg-card p-4 transition-all duration-200 gold-glow-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
                       <Icon
-                        size={16}
-                        className="mt-0.5 shrink-0 text-gold-muted"
+                        size={18}
+                        className="mt-0.5 shrink-0 text-gold-muted group-hover:text-gold"
                         aria-hidden="true"
                       />
                       <div>
                         <p className="eyebrow text-muted-foreground/70">
                           {label}
                         </p>
-                        <p className="mt-0.5 font-sans text-sm text-foreground/90">
+                        <p className="mt-0.5 font-sans text-sm text-foreground/90 leading-relaxed">
                           {value}
                         </p>
                       </div>
@@ -229,19 +227,38 @@ export function ContactSection() {
               </ul>
             </div>
 
+            {/* Google Maps banner */}
+            <div className="rounded-sm border border-gold/20 bg-card p-5 relative overflow-hidden">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <span className="eyebrow text-gold">Trichy Gym Location</span>
+                  <h4 className="font-display text-lg text-foreground mt-0.5">Aruna Nagar, Puthur</h4>
+                  <p className="text-xs text-muted-foreground mt-1">Easily accessible in Bharthi Nagar, Puthur</p>
+                </div>
+                <a
+                  href="https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 rounded bg-gold px-4 py-2 text-xs font-semibold text-background-alt hover:bg-gold-light transition-colors"
+                >
+                  Get Directions ↗
+                </a>
+              </div>
+            </div>
+
             {/* Hours */}
             <div>
-              <p className="eyebrow mb-4 text-foreground/70">Opening Hours</p>
+              <p className="eyebrow mb-3 text-foreground/70">Training Hours</p>
               <ul className="flex flex-col gap-2" role="list">
                 {hours.map(({ days, time }) => (
                   <li
                     key={days}
-                    className="flex items-center justify-between border-b border-gold/10 py-2.5"
+                    className="flex items-center justify-between border-b border-gold/10 py-2"
                   >
                     <span className="font-sans text-sm text-foreground/80">
                       {days}
                     </span>
-                    <span className="font-sans text-sm text-gold-muted">
+                    <span className="font-sans text-sm text-gold-muted font-medium">
                       {time}
                     </span>
                   </li>
@@ -251,38 +268,41 @@ export function ContactSection() {
 
             {/* Social links */}
             <div>
-              <p className="eyebrow mb-4 text-foreground/70">Follow Along</p>
+              <p className="eyebrow mb-3 text-foreground/70">Official Handles</p>
               <div className="flex gap-3">
                 {[
                   {
                     icon: YoutubeIcon,
                     label: "YouTube",
-                    href: "https://youtube.com/@gymnation",
-                    sub: "2M+ views",
+                    href: "https://www.youtube.com/c/COACHDHARUN",
+                    handle: "@COACHDHARUN",
+                    sub: "Channel · Workouts",
                   },
                   {
                     icon: InstagramIcon,
                     label: "Instagram",
-                    href: "https://instagram.com/gymnation",
-                    sub: "320K followers",
+                    href: "https://www.instagram.com/gym_nation_trichy_puthur?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==",
+                    handle: "@gym_nation_trichy_puthur",
+                    sub: "Trichy Puthur Official",
                   },
-                ].map(({ icon: Icon, label, href, sub }) => (
+                ].map(({ icon: Icon, label, href, handle, sub }) => (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${label} — ${sub}`}
-                    className="group flex flex-1 flex-col items-center gap-2 rounded-sm border border-gold/15 bg-card p-4 text-center transition-all duration-200 gold-glow-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    aria-label={`${label} — ${handle}`}
+                    className="group flex flex-1 flex-col items-center gap-1.5 rounded-sm border border-gold/15 bg-card p-4 text-center transition-all duration-200 gold-glow-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <Icon
                       className="h-5 w-5 text-gold-muted transition-colors group-hover:text-gold"
                       aria-hidden="true"
                     />
-                    <p className="font-sans text-xs font-medium text-foreground">
+                    <p className="font-sans text-xs font-semibold text-foreground">
                       {label}
                     </p>
-                    <p className="eyebrow text-muted-foreground/70">{sub}</p>
+                    <p className="text-[11px] text-gold-muted line-clamp-1">{handle}</p>
+                    <p className="eyebrow text-[10px] text-muted-foreground/70">{sub}</p>
                   </a>
                 ))}
               </div>

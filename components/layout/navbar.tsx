@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Content", href: "#content" },
-  { label: "Programs", href: "#programs" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Programs", href: "/#programs" },
+  { label: "Calculators", href: "/#calculators" },
+  { label: "Book Session", href: "/book" },
+  { label: "Content", href: "/#content" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export function Navbar() {
@@ -66,18 +66,18 @@ export function Navbar() {
                 className="h-11 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-105"
               />
             </div>
-            <span className="font-display text-2xl font-600 tracking-wider text-gold-gradient">
+            <span className="font-display text-2xl font-black tracking-wider text-gold-gradient">
               THE GYM NATION
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden items-center gap-8 lg:flex" role="list">
+          <ul className="hidden items-center gap-7 lg:flex" role="list">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="eyebrow text-foreground/70 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="eyebrow text-foreground/75 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {link.label}
                 </Link>
@@ -89,9 +89,9 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             <Button
               asChild
-              className="hidden bg-gold text-background-alt font-semibold hover:bg-gold-light lg:inline-flex"
+              className="hidden bg-gold text-background-alt font-display font-black uppercase tracking-widest text-sm hover:bg-gold-light lg:inline-flex shadow-[0_0_20px_rgba(232,184,75,0.3)]"
             >
-              <Link href="#contact">Join Now</Link>
+              <Link href="/book">Book Session</Link>
             </Button>
 
             <button
@@ -157,20 +157,20 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="font-display text-2xl font-light text-foreground/80 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="font-display text-3xl font-black uppercase text-foreground/80 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     {link.label}
                   </Link>
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-auto">
+            <div className="mt-auto flex flex-col gap-3">
               <Button
                 asChild
                 className="w-full bg-gold text-background-alt font-semibold hover:bg-gold-light"
               >
-                <Link href="#contact" onClick={() => setMenuOpen(false)}>
-                  Join Now
+                <Link href="/book" onClick={() => setMenuOpen(false)}>
+                  Book a Session
                 </Link>
               </Button>
             </div>

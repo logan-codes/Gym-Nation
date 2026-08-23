@@ -4,38 +4,43 @@ import * as React from "react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useReducedMotion, type Variants } from "framer-motion"
-import { ArrowDown, Play } from "lucide-react"
+import { ArrowDown, Dumbbell, Flame, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-// Lazy-load the heavy Three.js canvas — never SSR'd
+// Lazy-load the canvas animation — never SSR'd
 const ParticleField = dynamic(
   () => import("@/components/three/particle-field").then((m) => m.ParticleField),
   { ssr: false, loading: () => null },
 )
 
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+}
+
+const slideUp: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
+const slideRight: Variants = {
+  hidden: { opacity: 0, x: -30 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion()
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: prefersReducedMotion ? 0 : 0.18,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 28 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.9, ease: [0.25, 0.1, 0.25, 1] as const },
-    },
-  }
-
 
   return (
     <section
@@ -43,110 +48,145 @@ export function HeroSection() {
       className="relative flex min-h-svh items-center justify-center overflow-hidden bg-background-alt"
       aria-label="Hero section"
     >
-      {/* Three.js particle background */}
-      <div
-        className="absolute inset-0 z-0"
-        aria-hidden="true"
-        role="presentation"
-      >
+      {/* Speed-line canvas animation */}
+      <div className="absolute inset-0 z-0" aria-hidden="true" role="presentation">
         {!prefersReducedMotion && <ParticleField />}
 
-        {/* Radial gradient overlay for text legibility */}
+        {/* Vignette overlay — keeps text readable */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 70% at 50% 60%, transparent 0%, rgba(11,13,8,0.65) 55%, rgba(11,13,8,0.97) 100%)",
+              "radial-gradient(ellipse 90% 80% at 50% 55%, transparent 0%, rgba(8,9,9,0.6) 50%, rgba(8,9,9,0.97) 100%)",
           }}
+        />
+
+        {/* Bottom dark fade */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-40"
+          style={{ background: "linear-gradient(to top, rgba(8,9,9,1), transparent)" }}
         />
       </div>
 
-      {/* Reduced-motion static gradient bg */}
+      {/* Reduced-motion fallback */}
       {prefersReducedMotion && (
         <div
           className="absolute inset-0 z-0"
           style={{
             background:
-              "radial-gradient(ellipse 100% 100% at 50% 0%, rgba(184,134,11,0.12) 0%, transparent 60%)",
+              "radial-gradient(ellipse 100% 100% at 50% 0%, rgba(232,184,75,0.1) 0%, transparent 60%)",
           }}
           aria-hidden="true"
         />
       )}
 
+      {/* Left accent bar — gym design element */}
+      <motion.div
+        className="absolute left-0 top-0 bottom-0 w-1 z-10"
+        style={{ background: "linear-gradient(to bottom, transparent, #E8321A, #E8B84B, transparent)" }}
+        initial={{ scaleY: 0 }}
+        animate={{ scaleY: 1 }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+        aria-hidden="true"
+      />
+
       {/* Content */}
       <motion.div
-        className="relative z-10 mx-auto max-w-5xl px-6 py-32 text-center lg:px-10"
+        className="relative z-10 mx-auto max-w-6xl px-6 py-24 lg:px-10"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        {/* Eyebrow */}
-        <motion.p className="eyebrow mb-6" variants={itemVariants}>
-          Elite Coaching · Personal Brand · Community
-        </motion.p>
+        {/* Eyebrow — location badge */}
+        <motion.div variants={slideRight} className="flex items-center gap-3 mb-5">
+          <Flame size={14} className="text-power-red" aria-hidden="true" />
+          <p className="eyebrow text-gold">
+            Coach Dharun · Puthur, Tiruchirappalli · Est. Gym Nation
+          </p>
+        </motion.div>
 
-        {/* Main headline */}
-        <motion.h1
-          className="font-display text-6xl font-light leading-none tracking-tight text-foreground sm:text-7xl lg:text-8xl xl:text-9xl"
-          variants={itemVariants}
+        {/* Main headline — massive, gym-poster style */}
+        <motion.div variants={slideUp}>
+          <h1
+            className="font-display leading-none tracking-tight text-foreground"
+            style={{ fontSize: "clamp(3.5rem, 13vw, 9rem)", fontWeight: 900, lineHeight: 0.92 }}
+          >
+            <span className="block">NO EXCUSES.</span>
+            <span className="block text-gold-shimmer">ONLY</span>
+            <span className="block">RESULTS.</span>
+          </h1>
+        </motion.div>
+
+        {/* Power bar — decorative */}
+        <motion.div
+          variants={slideUp}
+          className="mt-6 mb-8 flex items-center gap-3"
         >
-          Forge Your{" "}
-          <span className="text-gold-shimmer italic">Legacy</span>
-        </motion.h1>
+          <div
+            className="h-1 w-20 rounded-full"
+            style={{ background: "linear-gradient(90deg, #E8321A, #E8B84B)" }}
+          />
+          <Dumbbell size={16} className="text-gold-muted" aria-hidden="true" />
+          <div
+            className="h-px w-12 rounded-full opacity-40"
+            style={{ background: "#E8B84B" }}
+          />
+        </motion.div>
 
         {/* Sub headline */}
         <motion.p
-          className="mx-auto mt-8 max-w-xl font-sans text-lg font-light leading-relaxed text-foreground/70 lg:text-xl"
-          variants={itemVariants}
+          variants={slideUp}
+          className="max-w-xl font-sans text-base font-light leading-relaxed text-foreground/65 sm:text-lg"
         >
-          Premium fitness coaching blended with the storytelling power of a
-          top fitness creator. This is where transformation begins.
+          Elite strength training, body transformation & nutrition coaching in Puthur, Trichy.
+          Train with Coach Dharun — in-person or online.
         </motion.p>
 
         {/* CTAs */}
         <motion.div
-          className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
-          variants={itemVariants}
+          variants={slideUp}
+          className="mt-10 flex flex-wrap items-center gap-4"
         >
           <Button
             asChild
             size="lg"
-            className="bg-gold px-8 py-6 font-sans text-base font-semibold text-background-alt hover:bg-gold-light gold-glow transition-all duration-300"
+            className="bg-gold px-9 py-6 font-display text-base font-bold tracking-wider uppercase text-background-alt hover:bg-gold-light transition-all duration-200 shadow-[0_0_30px_rgba(232,184,75,0.4)]"
+            style={{ letterSpacing: "0.1em" }}
           >
-            <Link href="#programs">Explore Programs</Link>
+            <Link href="/book">Book a Session</Link>
           </Button>
           <Button
             asChild
             variant="outline"
             size="lg"
-            className="group border-gold/30 bg-transparent px-8 py-6 font-sans text-base font-light text-foreground hover:border-gold/60 hover:bg-gold/5"
+            className="group border-gold/25 bg-transparent px-9 py-6 font-display text-base font-bold tracking-wider uppercase text-foreground hover:border-gold/50 hover:bg-gold/5"
+            style={{ letterSpacing: "0.1em" }}
           >
-            <Link href="#content" className="flex items-center gap-2">
-              <Play
-                size={16}
-                className="text-gold transition-transform duration-200 group-hover:scale-110"
-                aria-hidden="true"
-              />
-              Watch My Story
+            <Link href="/#calculators" className="flex items-center gap-2">
+              <Zap size={15} className="text-gold" aria-hidden="true" />
+              BMI & Diet Calc
             </Link>
           </Button>
         </motion.div>
 
-        {/* Stats strip */}
+        {/* Stats strip — 3 power numbers */}
         <motion.div
-          className="mt-20 flex items-center justify-center gap-12 border-t border-gold/10 pt-10 sm:gap-20"
-          variants={itemVariants}
+          variants={slideUp}
+          className="mt-20 grid grid-cols-3 divide-x divide-gold/10 border-t border-gold/10 pt-10"
         >
           {[
             { value: "500K+", label: "Followers" },
             { value: "2M+", label: "Views" },
-            { value: "1,200+", label: "Members Trained" },
+            { value: "1,200+", label: "Trained" },
           ].map(({ value, label }) => (
-            <div key={label} className="text-center">
-              <p className="font-display text-3xl font-light text-gold-gradient lg:text-4xl">
+            <div key={label} className="text-center px-4">
+              <p
+                className="font-display font-black text-gold-gradient"
+                style={{ fontSize: "clamp(1.8rem, 5vw, 3rem)", lineHeight: 1 }}
+              >
                 {value}
               </p>
-              <p className="eyebrow mt-1 text-muted-foreground">{label}</p>
+              <p className="eyebrow mt-2 text-muted-foreground">{label}</p>
             </div>
           ))}
         </motion.div>
@@ -156,16 +196,16 @@ export function HeroSection() {
       {!prefersReducedMotion && (
         <motion.div
           className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.8, duration: 0.6 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2, duration: 0.6 }}
           aria-hidden="true"
         >
           <motion.div
             animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
           >
-            <ArrowDown size={20} className="text-gold/50" />
+            <ArrowDown size={18} className="text-gold/40" />
           </motion.div>
         </motion.div>
       )}

@@ -73,7 +73,7 @@ export function ContentSection() {
         <SectionHeader
           eyebrow="Featured Content"
           title="Follow the Journey"
-          subtitle="Raw, unfiltered footage of real transformations — from programming to plate to podium."
+          subtitle="Raw footage, real transformations, and real talk — Coach Dharun breaks down training, nutrition, and mindset on YouTube @COACHDHARUN."
           id="content-heading"
         />
 
@@ -124,12 +124,12 @@ export function ContentSection() {
 
           <div className="mt-6 text-center">
             <a
-              href="https://youtube.com/@gymnation"
+              href="https://www.youtube.com/c/COACHDHARUN"
               target="_blank"
               rel="noopener noreferrer"
               className="eyebrow inline-flex items-center gap-2 text-gold-muted transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              View all videos on YouTube{" "}
+              Subscribe on YouTube @COACHDHARUN{" "}
               <ExternalLink size={12} aria-hidden="true" />
             </a>
           </div>
@@ -139,7 +139,7 @@ export function ContentSection() {
         <div className="mt-20">
           <div className="mb-6 flex items-center gap-3">
             <InstagramIcon className="h-[18px] w-[18px] text-gold-muted" aria-hidden="true" />
-            <p className="eyebrow text-foreground/80">On Instagram</p>
+            <p className="eyebrow text-foreground/80">On Instagram @gym_nation_trichy_puthur</p>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
@@ -150,7 +150,7 @@ export function ContentSection() {
                 variants={fadeUp}
                 initial="hidden"
                 animate={isInView ? "visible" : "hidden"}
-                href="https://instagram.com/gymnation"
+                href="https://www.instagram.com/gym_nation_trichy_puthur?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Instagram post: ${caption}`}
@@ -178,12 +178,12 @@ export function ContentSection() {
 
           <div className="mt-6 text-center">
             <a
-              href="https://instagram.com/gymnation"
+              href="https://www.instagram.com/gym_nation_trichy_puthur?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="
               target="_blank"
               rel="noopener noreferrer"
               className="eyebrow inline-flex items-center gap-2 text-gold-muted transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              Follow on Instagram{" "}
+              Follow @gym_nation_trichy_puthur on Instagram{" "}
               <ExternalLink size={12} aria-hidden="true" />
             </a>
           </div>

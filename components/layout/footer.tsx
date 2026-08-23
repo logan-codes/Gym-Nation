@@ -6,24 +6,25 @@ import { YoutubeIcon, InstagramIcon } from "@/components/ui/social-icons"
 const socialLinks = [
   {
     label: "YouTube",
-    href: "https://youtube.com/@gymnation",
+    href: "https://www.youtube.com/c/COACHDHARUN",
     icon: YoutubeIcon,
-    handle: "@GymNation",
+    handle: "@COACHDHARUN",
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/gymnation",
+    href: "https://www.instagram.com/gym_nation_trichy_puthur?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==",
     icon: InstagramIcon,
-    handle: "@gymnation",
+    handle: "@gym_nation_trichy_puthur",
   },
 ]
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Content", href: "#content" },
-  { label: "Programs", href: "#programs" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Programs", href: "/#programs" },
+  { label: "Calculators (BMI & Diet)", href: "/#calculators" },
+  { label: "Book Session", href: "/book" },
+  { label: "Content", href: "/#content" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export function Footer() {
@@ -55,12 +56,11 @@ export function Footer() {
               </span>
             </Link>
             <p className="max-w-xs font-sans text-sm leading-relaxed text-muted-foreground">
-              Where elite coaching meets personal brand. Transform your body,
-              elevate your story.
+              By Coach Dharun. Where elite strength coaching meets real body transformations. Puthur, Tiruchirappalli.
             </p>
 
             {/* Social */}
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex flex-col gap-2.5 pt-2">
               {socialLinks.map(({ label, href, icon: Icon, handle }) => (
                 <Link
                   key={label}
@@ -68,12 +68,12 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Follow us on ${label}`}
-                  className="group flex items-center gap-2 rounded-md p-2 text-muted-foreground transition-all duration-200 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="group flex items-center gap-2.5 rounded-md p-1.5 text-muted-foreground transition-all duration-200 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <Icon
-                    className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110"
+                    className="h-[18px] w-[18px] text-gold-muted transition-transform duration-200 group-hover:scale-110"
                   />
-                  <span className="text-xs">{handle}</span>
+                  <span className="text-xs font-medium tracking-wide">{handle}</span>
                 </Link>
               ))}
             </div>
@@ -81,7 +81,7 @@ export function Footer() {
 
           {/* Nav */}
           <nav aria-label="Footer navigation">
-            <p className="eyebrow mb-4">Navigate</p>
+            <p className="eyebrow mb-4 text-gold-muted">Navigate</p>
             <ul className="flex flex-col gap-3" role="list">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -98,38 +98,39 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="eyebrow mb-4">Find Us</p>
+            <p className="eyebrow mb-4 text-gold-muted">Visit Gym Nation</p>
             <address className="not-italic">
-              <ul className="flex flex-col gap-3" role="list">
-                <li className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <MapPin
-                    size={15}
-                    className="mt-0.5 shrink-0 text-gold-muted"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    123 Fitness Boulevard
-                    <br />
-                    New Delhi, 110001, IN
-                  </span>
+              <ul className="flex flex-col gap-4" role="list">
+                <li>
+                  <a
+                    href="https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start gap-3 text-sm text-muted-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <MapPin
+                      size={17}
+                      className="mt-0.5 shrink-0 text-gold-muted group-hover:text-gold"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-relaxed">
+                      No.30, 31, Aruna Nagar, Puthur,
+                      <br />
+                      Bharthi Nagar, Tiruchirappalli,
+                      <br />
+                      Tamil Nadu 620017
+                    </span>
+                  </a>
                 </li>
                 <li>
-                  <Link
-                    href="tel:+911234567890"
-                    className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  <a
+                    href="https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded border border-gold/20 bg-gold/5 px-2.5 py-1 text-xs text-gold transition-colors hover:bg-gold/15"
                   >
-                    <Phone size={15} className="text-gold-muted" aria-hidden="true" />
-                    +91 12345 67890
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="mailto:hello@gymnation.in"
-                    className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  >
-                    <Mail size={15} className="text-gold-muted" aria-hidden="true" />
-                    hello@gymnation.in
-                  </Link>
+                    Open in Google Maps ↗
+                  </a>
                 </li>
               </ul>
             </address>

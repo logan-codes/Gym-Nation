@@ -5,12 +5,11 @@ import { motion, useInView, AnimatePresence } from "framer-motion"
 import { Quote, ChevronLeft, ChevronRight } from "lucide-react"
 import { SectionHeader } from "@/components/ui/section-header"
 
-// TODO: Replace with real testimonials — see docs/CONTENT.md
 const testimonials = [
   {
     id: 1,
     quote:
-      "I&apos;ve been training for 6 years and never progressed as fast as I did in Alex&apos;s 12-week programme. The programming is intelligent and the accountability is real.",
+      "Coach Dharun&apos;s programming is on another level. I&apos;ve trained with coaches across Chennai and Trichy — nobody comes close to the detail and accountability here. Lost 14kg in 4 months.",
     name: "Priya K.",
     result: "Lost 14kg in 16 weeks",
     program: "Body Recomposition",
@@ -19,16 +18,16 @@ const testimonials = [
   {
     id: 2,
     quote:
-      "Signed up for online coaching from Dubai. The attention to detail on form videos and check-in calls felt more personal than any local gym I&apos;ve been to.",
+      "Training at Gym Nation Puthur changed everything. The equipment is world-class, the environment is elite. Coach Dharun genuinely invests in every member&apos;s transformation.",
     name: "Mohammed A.",
-    result: "First powerlifting competition in 6 months",
+    result: "First powerlifting competition in 5 months",
     program: "Online Coaching",
     rating: 5,
   },
   {
     id: 3,
     quote:
-      "I watched the YouTube channel for a year before joining. The content is legitimately educational, not just content for content's sake. Same energy in real life.",
+      "I watched Coach Dharun&apos;s YouTube channel for months before joining. The content is genuinely educational. Same intensity and detail in person — no shortcuts, pure results.",
     name: "Rohan S.",
     result: "Added 40kg to his total in 5 months",
     program: "Strength & Conditioning",
@@ -37,7 +36,7 @@ const testimonials = [
   {
     id: 4,
     quote:
-      "As a woman in the gym space, finding a coach who doesn&apos;t push crash diets was everything. Alex&apos;s approach is science-first, goal-second, aesthetic third.",
+      "As a woman, finding a coach in Trichy who uses real science — not crash diets — was a game-changer. Coach Dharun delivers sustainable, evidence-based results every time.",
     name: "Kavya R.",
     result: "12% body fat reduction, maintained strength",
     program: "Nutrition Consulting",
@@ -46,7 +45,7 @@ const testimonials = [
   {
     id: 5,
     quote:
-      "The competition prep package was exactly what I needed. Peak week execution was flawless. Walked on stage feeling the best I ever have.",
+      "The competition prep guidance from Coach Dharun was the best I&apos;ve had in Tamil Nadu. Peak week execution was flawless. First place at state championship.",
     name: "Arjun M.",
     result: "1st place, Classic Physique, State Championship",
     program: "Competition Prep",

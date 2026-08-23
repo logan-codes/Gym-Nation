@@ -21,15 +21,15 @@ const stats = [
   },
   {
     icon: InstagramIcon,
-    value: "320K",
-    label: "Instagram Followers",
-    platform: "@gymnation",
+    value: "320K+",
+    label: "Instagram Community",
+    platform: "@gym_nation_trichy_puthur",
   },
   {
     icon: TrendingUp,
     value: "1,200+",
     label: "Lives Transformed",
-    platform: "since 2018",
+    platform: "Trichy & Worldwide",
   },
 ]
 
@@ -64,72 +64,67 @@ export function AboutSection() {
               transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
             >
               <SectionHeader
-                eyebrow="The Coach"
-                title="Your Trainer is a Creator First"
-                id="about-heading"
-              />
-            </motion.div>
+              eyebrow="The Head Coach"
+              title="Built Different. Built to Win."
+              id="about-heading"
+            />
+            {/* Iron accent bar */}
+            <div className="mt-3 iron-rule" aria-hidden="true" />
+          </motion.div>
 
-            {/* Pull quote */}
-            <motion.blockquote
-              initial={{ opacity: 0, x: -24 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
-              className="mt-10 border-l-2 border-gold pl-6"
-            >
-              <p className="font-display text-2xl font-light italic leading-snug text-foreground/90 lg:text-3xl">
-                &ldquo;I don&apos;t just coach bodies — I document
-                transformations in real time, so every rep you take is part of
-                a bigger story.&rdquo;
+          {/* Pull quote — bold, gym-poster style */}
+          <motion.blockquote
+            initial={{ opacity: 0, x: -24 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
+            className="mt-10 border-l-4 border-gold pl-6"
+          >
+            <p className="font-display text-2xl font-black uppercase leading-tight text-foreground lg:text-3xl">
+              &ldquo;I engineer transformations — not just workouts. Every rep, every meal, every sacrifice is a step toward your best self.&rdquo;
+            </p>
+            <footer className="mt-4">
+              <p className="eyebrow text-gold-muted">
+                — Coach Dharun (Dharneshvar Vetrivelan) · Founder, Gym Nation Trichy
               </p>
-              <footer className="mt-4">
-                <p className="eyebrow text-gold-muted">
-                  — Coach Dharun
-                </p>
-              </footer>
-            </motion.blockquote>
+            </footer>
+          </motion.blockquote>
 
-            {/* Bio paragraphs */}
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.28 }}
-              className="mt-8 space-y-4 font-sans text-base leading-relaxed text-muted-foreground"
-            >
-              <p>
-                Starting in a 200 sq. ft. home gym in 2018, Coach Dharun turned
-                a passion for progressive overload into one of India&apos;s
-                most-followed fitness channels. The philosophy is simple:
-                radical transparency about the process, zero shortcuts.
-              </p>
-              <p>
-                Today, Gym Nation is the physical home of that community — a
-                premium studio where every session is coached with the same
-                precision Alex brings to the camera. Come in as an individual,
-                leave as part of a movement.
-              </p>
-            </motion.div>
+          {/* Bio paragraphs */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.28 }}
+            className="mt-8 space-y-4 font-sans text-base leading-relaxed text-muted-foreground"
+          >
+            <p>
+              Coach Dharun (Dharneshvar Vetrivelan) is the founder of <strong className="text-foreground">Gym Nation</strong>, Trichy&apos;s premier strength and transformation facility. With two full-equipped branches — Puthur and KK Nagar — Coach Dharun has built a gym culture that combines imported equipment, evidence-based programming, and unmatched motivation.
+            </p>
+            <p>
+              From in-person elite coaching at Aruna Nagar, Puthur to online clients across India and worldwide, Dharun fuses biomechanics, periodised nutrition, and fierce accountability to deliver real, lasting results.
+            </p>
+          </motion.div>
 
-            {/* Credentials */}
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.4 }}
-              className="mt-8 flex flex-wrap gap-3"
-            >
-              {[
-                "NSCA Certified Strength Coach",
-                "Precision Nutrition Level 2",
-                "8+ Years Coaching",
-                "100+ Competition Athletes",
-              ].map((cred) => (
-                <span
-                  key={cred}
-                  className="rounded-full border border-gold/20 px-3 py-1 font-sans text-xs text-gold-muted"
-                >
-                  {cred}
-                </span>
-              ))}
+          {/* Credentials */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.4 }}
+            className="mt-8 flex flex-wrap gap-3"
+          >
+            {[
+              "Certified Strength Coach",
+              "Precision Nutrition",
+              "Body Transformation Expert",
+              "Competition Prep Coach",
+              "YouTube Fitness Creator",
+            ].map((cred) => (
+              <span
+                key={cred}
+                className="rounded-sm border border-gold/25 px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-gold-muted"
+              >
+                {cred}
+              </span>
+            ))}
             </motion.div>
           </div>
 

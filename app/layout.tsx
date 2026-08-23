@@ -1,48 +1,53 @@
 import type { Metadata } from "next"
 import type React from "react"
-import { Cormorant_Garamond, DM_Sans } from "next/font/google"
+import { Barlow_Condensed, Barlow } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
-const displayFont = Cormorant_Garamond({
+const displayFont = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 })
 
-const sansFont = DM_Sans({
+const sansFont = Barlow({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 })
 
 export const metadata: Metadata = {
-  title: "Gym Nation — Elite Fitness & Personal Training",
+  title: "Gym Nation | Coach Dharun · Puthur, Tiruchirappalli",
   description:
-    "Premium fitness studio led by influencer trainer. Transformative programs, elite coaching, and a community built for results. Join Gym Nation today.",
+    "Gym Nation by Coach Dharun in Puthur, Trichy. Elite strength conditioning, personal training, online coaching, BMI & diet planning at No.30,31, Aruna Nagar, Puthur.",
   keywords: [
-    "gym",
-    "fitness",
-    "personal training",
-    "workout",
-    "elite coaching",
-    "transformation",
+    "Gym Nation",
+    "Gym Nation Trichy",
+    "Coach Dharun",
+    "Gym Nation Puthur",
+    "Gym in Tiruchirappalli",
+    "personal training Trichy",
+    "fitness coaching Tamil Nadu",
+    "online fitness coaching",
+    "body transformation",
+    "BMI calculator",
+    "diet calculator",
   ],
   openGraph: {
-    title: "Gym Nation — Elite Fitness & Personal Training",
+    title: "Gym Nation | Coach Dharun · Puthur, Tiruchirappalli",
     description:
-      "Premium fitness studio led by influencer trainer. Join the movement.",
+      "Transform your physique with Coach Dharun at Gym Nation Puthur, Trichy. Online and offline personal coaching sessions available.",
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gym Nation — Elite Fitness & Personal Training",
-    description: "Premium fitness studio led by influencer trainer.",
+    title: "Gym Nation | Coach Dharun · Trichy",
+    description: "Elite fitness coaching in Puthur, Tiruchirappalli by Coach Dharun.",
   },
   robots: {
     index: true,

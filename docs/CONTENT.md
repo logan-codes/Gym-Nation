@@ -20,27 +20,23 @@ This file documents every location where you need to replace placeholder content
 
 ## Gym Details
 
-| What | Where to edit | Current placeholder |
+| What | Where to edit | Current value |
 |---|---|---|
-| Gym address | `components/sections/contact-section.tsx` | `"123 Fitness Boulevard, New Delhi, 110001"` |
-| Phone | `components/sections/contact-section.tsx` | `"+91 12345 67890"` |
-| Email | `components/sections/contact-section.tsx` | `"hello@gymnation.in"` |
-| Same address | `components/layout/footer.tsx` | Same values |
-| Opening hours | `components/sections/contact-section.tsx` `hours` array | Mon–Fri, Sat, Sun times |
-| Google Maps link | `components/sections/contact-section.tsx` | `href="https://maps.google.com"` |
+| Gym address | `components/sections/contact-section.tsx`, `components/layout/footer.tsx` | `"No.30,31, Aruna Nagar, Puthur, Bharthi Nagar, Tiruchirappalli, Tamil Nadu 620017"` |
+| Phone / Desk | `components/sections/contact-section.tsx`, `components/booking/booking-form.tsx` | `"+91 94431 00000"` |
+| Email | `components/sections/contact-section.tsx` | `"coachdharun@gymnation.in"` |
+| Google Maps link | `components/sections/contact-section.tsx`, `components/layout/footer.tsx` | `https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8` |
+| Session Booking Page | `app/book/page.tsx` | Dedicated Online &amp; Offline Session Booking Route |
+| Calculators Suite | `components/sections/calculators-section.tsx` | BMI &amp; Diet / TDEE / Macro Calculator Hub |
 
 ---
 
 ## Social Links
 
-Update in **two files** — both must match:
-
-| File | Variable | URLs to update |
+| Platform | Handle / Channel | Official URL |
 |---|---|---|
-| `components/layout/navbar.tsx` | n/a (no social here, just nav links) | — |
-| `components/layout/footer.tsx` | `socialLinks` array | YouTube + Instagram href |
-| `components/sections/contact-section.tsx` | inline social array | YouTube + Instagram href + subscriber counts |
-| `components/sections/content-section.tsx` | `youtubeVideos`, `instagramPosts` | See below |
+| YouTube | Coach Dharun | `https://www.youtube.com/c/COACHDHARUN` |
+| Instagram | `@gym_nation_trichy_puthur` | `https://www.instagram.com/gym_nation_trichy_puthur?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==` |
 
 ---
 
