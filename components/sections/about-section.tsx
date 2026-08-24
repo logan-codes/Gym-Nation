@@ -9,27 +9,27 @@ import { SectionHeader } from "@/components/ui/section-header"
 const stats = [
   {
     icon: Users,
-    value: "500K+",
-    label: "Combined Followers",
-    platform: "across platforms",
-  },
-  {
-    icon: YoutubeIcon,
-    value: "2M+",
-    label: "YouTube Views",
-    platform: "and growing",
-  },
-  {
-    icon: InstagramIcon,
-    value: "320K+",
-    label: "Instagram Community",
-    platform: "@gym_nation_trichy_puthur",
+    value: "300+",
+    label: "Lives Transformed",
+    platform: "Trichy & counting",
   },
   {
     icon: TrendingUp,
-    value: "1,200+",
-    label: "Lives Transformed",
-    platform: "Trichy & Worldwide",
+    value: "2",
+    label: "Branches in Trichy",
+    platform: "KK Nagar & Puthur",
+  },
+  {
+    icon: InstagramIcon,
+    value: "4.4★",
+    label: "Google Rating",
+    platform: "@gymnation_trichy",
+  },
+  {
+    icon: YoutubeIcon,
+    value: "5 AM",
+    label: "Opens Every Day",
+    platform: "Mon–Sun",
   },
 ]
 
@@ -64,8 +64,8 @@ export function AboutSection() {
               transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
             >
               <SectionHeader
-              eyebrow="The Head Coach"
-              title="Built Different. Built to Win."
+              eyebrow="About GYM NATION"
+              title="The Gym That Delivers Results."
               id="about-heading"
             />
             {/* Iron accent bar */}
@@ -80,11 +80,11 @@ export function AboutSection() {
             className="mt-10 border-l-4 border-gold pl-6"
           >
             <p className="font-display text-2xl font-black uppercase leading-tight text-foreground lg:text-3xl">
-              &ldquo;I engineer transformations — not just workouts. Every rep, every meal, every sacrifice is a step toward your best self.&rdquo;
+              &ldquo;We don&apos;t just promise results — we prove them. Over 300 lives transformed in Trichy.&rdquo;
             </p>
             <footer className="mt-4">
               <p className="eyebrow text-gold-muted">
-                — Coach Dharun (Dharneshvar Vetrivelan) · Founder, Gym Nation Trichy
+                — GYM NATION · Tiruchirappalli&apos;s Leading Fitness Center
               </p>
             </footer>
           </motion.blockquote>
@@ -97,14 +97,14 @@ export function AboutSection() {
             className="mt-8 space-y-4 font-sans text-base leading-relaxed text-muted-foreground"
           >
             <p>
-              Coach Dharun (Dharneshvar Vetrivelan) is the founder of <strong className="text-foreground">Gym Nation</strong>, Trichy&apos;s premier strength and transformation facility. With two full-equipped branches — Puthur and KK Nagar — Coach Dharun has built a gym culture that combines imported equipment, evidence-based programming, and unmatched motivation.
+              <strong className="text-foreground">GYM NATION</strong> is the leading gym and fitness center in Trichy (Tiruchirappalli), Tamil Nadu. With expert personal trainers, modern equipment, and proven programs — we deliver real, lasting transformations for over 300 members.
             </p>
             <p>
-              From in-person elite coaching at Aruna Nagar, Puthur to online clients across India and worldwide, Dharun fuses biomechanics, periodised nutrition, and fierce accountability to deliver real, lasting results.
+              Two full-equipped branches in <strong className="text-foreground">KK Nagar</strong> and <strong className="text-foreground">Puthur</strong>. Programs include strength training, cardio, body transformation, yoga, and 1-on-1 personal training. Open 7 days a week, from 5 AM.
             </p>
           </motion.div>
 
-          {/* Credentials */}
+          {/* Features */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -112,11 +112,12 @@ export function AboutSection() {
             className="mt-8 flex flex-wrap gap-3"
           >
             {[
-              "Certified Strength Coach",
-              "Precision Nutrition",
-              "Body Transformation Expert",
-              "Competition Prep Coach",
-              "YouTube Fitness Creator",
+              "Expert Personal Trainers",
+              "Strength Training",
+              "Body Transformation",
+              "Cardio & Yoga",
+              "90-Day Fat-to-Fit Program",
+              "Certified Coaches",
             ].map((cred) => (
               <span
                 key={cred}
@@ -137,22 +138,22 @@ export function AboutSection() {
               transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
               className="relative mb-10 aspect-[4/5] overflow-hidden rounded-sm"
             >
-              {/* Placeholder image — replace with actual owner photo */}
+              {/* Gym Nation brand visual */}
               <div
                 className="absolute inset-0 flex items-end"
                 style={{
                   background:
                     "linear-gradient(160deg, #12150E 0%, #0B0D08 40%, #B8860B22 100%)",
                 }}
-                aria-label="Owner photo placeholder"
+                aria-label="GYM NATION gym floor"
               >
                 <div className="absolute inset-0 border border-gold/10" />
                 <div className="w-full border-t border-gold/20 bg-background-alt/80 p-6 backdrop-blur-sm">
                   <p className="font-display text-lg font-light text-foreground">
-                    Coach Dharun
+                    GYM NATION Trichy
                   </p>
                   <p className="eyebrow text-gold-muted">
-                    Coach · Content Creator
+                    Tiruchirappalli&apos;s Premier Fitness Center
                   </p>
                 </div>
               </div>

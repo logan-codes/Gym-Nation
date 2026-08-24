@@ -11,28 +11,34 @@ import { Button } from "@/components/ui/button"
 const contactDetails = [
   {
     icon: MapPin,
-    label: "Gym Location (Puthur, Trichy)",
-    value: "No.30,31, Aruna Nagar, Puthur, Bharthi Nagar, Tiruchirappalli, Tamil Nadu 620017",
-    href: "https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8",
+    label: "KK Nagar Branch",
+    value: "No. 10, Udayam Complex, KK Nagar Main Rd, Sundar Nagar, Tiruchirappalli, Tamil Nadu 620021",
+    href: "https://www.google.com/maps/place/GYM+NATION+TRICHY/@10.7625443,78.6808598,16.82z",
+  },
+  {
+    icon: MapPin,
+    label: "Puthur Branch",
+    value: "No.30, 31, Aruna Nagar, Puthur, Bharthi Nagar, Tiruchirappalli, Tamil Nadu 620017",
+    href: "https://maps.app.goo.gl/3AmBsAZuPhnzCVQm9",
   },
   {
     icon: Phone,
-    label: "Direct Line / WhatsApp",
-    value: "+91 94431 00000 (Coach Desk)",
-    href: "https://wa.me/919443100000?text=Hi%20Coach%20Dharun%2C%20I%20would%20like%20to%20know%20more%20about%20Gym%20Nation%20programs",
+    label: "Call / WhatsApp",
+    value: "+91 733 877 5274 · +91 95977 62773",
+    href: "https://wa.me/917338775274?text=Hi%20GYM%20NATION%2C%20I%20would%20like%20to%20know%20more%20about%20your%20programs",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "coachdharun@gymnation.in",
-    href: "mailto:coachdharun@gymnation.in",
+    value: "gymnationtrichy@gmail.com",
+    href: "mailto:gymnationtrichy@gmail.com",
   },
 ]
 
 const hours = [
-  { days: "Mon – Sat (Morning)", time: "5:30 AM – 11:30 AM" },
-  { days: "Mon – Sat (Evening)", time: "4:30 PM – 9:30 PM" },
-  { days: "Sunday", time: "6:00 AM – 12:00 PM" },
+  { days: "Mon – Fri", time: "5:00 AM – 11:00 PM" },
+  { days: "Saturday", time: "6:00 AM – 9:00 PM" },
+  { days: "Sunday", time: "6:00 AM – 9:00 PM" },
 ]
 
 export function ContactSection() {
@@ -67,8 +73,8 @@ export function ContactSection() {
           >
             <SectionHeader
               eyebrow="Get In Touch"
-              title="Start Your Transformation"
-              subtitle="Located in Puthur, Tiruchirappalli. Send us a message or book your consultation directly."
+              title="Join GYM NATION Today"
+              subtitle="Two branches in Tiruchirappalli — KK Nagar &amp; Puthur. Walk in, call us, or send a message."
               id="contact-heading"
             />
 
@@ -141,12 +147,13 @@ export function ContactSection() {
                     className="rounded-sm border border-gold/15 bg-card px-4 py-3 font-sans text-sm text-foreground transition-colors focus:border-gold/40 focus:outline-none focus:ring-1 focus:ring-gold/30"
                   >
                     <option value="">Select a program…</option>
-                    <option>In-Gym Personal Training (Puthur, Trichy)</option>
-                    <option>Online Coaching &amp; Custom Workout Plan</option>
-                    <option>Fat Loss &amp; Body Recomposition</option>
-                    <option>Strength &amp; Muscle Hypertrophy</option>
-                    <option>Custom Diet &amp; Macro Plan</option>
-                    <option>Competition Prep &amp; Posing</option>
+                    <option>Monthly Membership (&#8377;1,499)</option>
+                    <option>3-Month Plan (&#8377;4,444)</option>
+                    <option>6-Month Plan (&#8377;6,999)</option>
+                    <option>Annual Plan (&#8377;9,999)</option>
+                    <option>90-Day Body Transformation (&#8377;7,777)</option>
+                    <option>Personal Training (&#8377;4,999)</option>
+                    <option>General Enquiry</option>
                   </select>
                 </div>
 
@@ -231,12 +238,27 @@ export function ContactSection() {
             <div className="rounded-sm border border-gold/20 bg-card p-5 relative overflow-hidden">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <span className="eyebrow text-gold">Trichy Gym Location</span>
-                  <h4 className="font-display text-lg text-foreground mt-0.5">Aruna Nagar, Puthur</h4>
-                  <p className="text-xs text-muted-foreground mt-1">Easily accessible in Bharthi Nagar, Puthur</p>
+                  <span className="eyebrow text-gold">KK Nagar Branch</span>
+                  <h4 className="font-display text-lg text-foreground mt-0.5">KK Nagar Main Road</h4>
+                  <p className="text-xs text-muted-foreground mt-1">Udayam Complex, Sundar Nagar, Trichy 620021</p>
                 </div>
                 <a
-                  href="https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8"
+                  href="https://www.google.com/maps/place/GYM+NATION+TRICHY/@10.7625443,78.6808598,16.82z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 rounded bg-gold px-4 py-2 text-xs font-semibold text-background-alt hover:bg-gold-light transition-colors"
+                >
+                  Get Directions ↗
+                </a>
+              </div>
+              <div className="mt-4 pt-4 border-t border-gold/10 flex items-center justify-between gap-4">
+                <div>
+                  <span className="eyebrow text-gold">Puthur Branch</span>
+                  <h4 className="font-display text-lg text-foreground mt-0.5">Aruna Nagar, Puthur</h4>
+                  <p className="text-xs text-muted-foreground mt-1">Bharthi Nagar, Puthur, Trichy 620017</p>
+                </div>
+                <a
+                  href="https://maps.app.goo.gl/3AmBsAZuPhnzCVQm9"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="shrink-0 rounded bg-gold px-4 py-2 text-xs font-semibold text-background-alt hover:bg-gold-light transition-colors"
@@ -281,9 +303,9 @@ export function ContactSection() {
                   {
                     icon: InstagramIcon,
                     label: "Instagram",
-                    href: "https://www.instagram.com/gym_nation_trichy_puthur?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==",
-                    handle: "@gym_nation_trichy_puthur",
-                    sub: "Trichy Puthur Official",
+                    href: "https://www.instagram.com/gymnation_trichy/",
+                    handle: "@gymnation_trichy",
+                    sub: "GYM NATION Trichy Official",
                   },
                 ].map(({ icon: Icon, label, href, handle, sub }) => (
                   <a

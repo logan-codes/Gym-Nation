@@ -12,9 +12,9 @@ const socialLinks = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/gym_nation_trichy_puthur?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==",
+    href: "https://www.instagram.com/gymnation_trichy/",
     icon: InstagramIcon,
-    handle: "@gym_nation_trichy_puthur",
+    handle: "@gymnation_trichy",
   },
 ]
 
@@ -56,7 +56,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="max-w-xs font-sans text-sm leading-relaxed text-muted-foreground">
-              By Coach Dharun. Where elite strength coaching meets real body transformations. Puthur, Tiruchirappalli.
+              Tiruchirappalli&apos;s leading gym and fitness center. Two branches: KK Nagar &amp; Puthur. Expert trainers, modern equipment, proven results.
             </p>
 
             {/* Social */}
@@ -98,12 +98,12 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="eyebrow mb-4 text-gold-muted">Visit Gym Nation</p>
+            <p className="eyebrow mb-4 text-gold-muted">Visit GYM NATION</p>
             <address className="not-italic">
               <ul className="flex flex-col gap-4" role="list">
                 <li>
                   <a
-                    href="https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8"
+                    href="https://www.google.com/maps/place/GYM+NATION+TRICHY/@10.7625443,78.6808598,16.82z"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-start gap-3 text-sm text-muted-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
@@ -114,22 +114,54 @@ export function Footer() {
                       aria-hidden="true"
                     />
                     <span className="leading-relaxed">
-                      No.30, 31, Aruna Nagar, Puthur,
+                      <strong className="text-foreground/80">KK Nagar:</strong> No. 10, Udayam Complex,
                       <br />
-                      Bharthi Nagar, Tiruchirappalli,
+                      KK Nagar Main Rd, Sundar Nagar,
                       <br />
-                      Tamil Nadu 620017
+                      Tiruchirappalli 620021
                     </span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://maps.app.goo.gl/vXKgtUA9tL3Q4irz8"
+                    href="https://maps.app.goo.gl/3AmBsAZuPhnzCVQm9"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded border border-gold/20 bg-gold/5 px-2.5 py-1 text-xs text-gold transition-colors hover:bg-gold/15"
+                    className="group flex items-start gap-3 text-sm text-muted-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
-                    Open in Google Maps ↗
+                    <MapPin
+                      size={17}
+                      className="mt-0.5 shrink-0 text-gold-muted group-hover:text-gold"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-relaxed">
+                      <strong className="text-foreground/80">Puthur:</strong> No.30, 31, Aruna Nagar,
+                      <br />
+                      Bharthi Nagar, Tiruchirappalli 620017
+                    </span>
+                  </a>
+                </li>
+                <li className="flex flex-col gap-2">
+                  <a
+                    href="tel:+917338775274"
+                    className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-gold"
+                  >
+                    <Phone size={15} className="text-gold-muted" aria-hidden="true" />
+                    +91 733 877 5274
+                  </a>
+                  <a
+                    href="tel:+919597762773"
+                    className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-gold"
+                  >
+                    <Phone size={15} className="text-gold-muted" aria-hidden="true" />
+                    +91 95977 62773
+                  </a>
+                  <a
+                    href="mailto:gymnationtrichy@gmail.com"
+                    className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-gold"
+                  >
+                    <Mail size={15} className="text-gold-muted" aria-hidden="true" />
+                    gymnationtrichy@gmail.com
                   </a>
                 </li>
               </ul>

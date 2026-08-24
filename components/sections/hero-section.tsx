@@ -101,7 +101,7 @@ export function HeroSection() {
         <motion.div variants={slideRight} className="flex items-center gap-3 mb-5">
           <Flame size={14} className="text-power-red" aria-hidden="true" />
           <p className="eyebrow text-gold">
-            Coach Dharun · Puthur, Tiruchirappalli · Est. Gym Nation
+            GYM NATION Trichy · KK Nagar & Puthur · Best Gym in Tiruchirappalli
           </p>
         </motion.div>
 
@@ -111,9 +111,9 @@ export function HeroSection() {
             className="font-display leading-none tracking-tight text-foreground"
             style={{ fontSize: "clamp(3.5rem, 13vw, 9rem)", fontWeight: 900, lineHeight: 0.92 }}
           >
-            <span className="block">NO EXCUSES.</span>
-            <span className="block text-gold-shimmer">ONLY</span>
-            <span className="block">RESULTS.</span>
+            <span className="block">300+ LIVES</span>
+            <span className="block text-gold-shimmer">TRANSFORMED</span>
+            <span className="block">& COUNTING</span>
           </h1>
         </motion.div>
 
@@ -138,8 +138,8 @@ export function HeroSection() {
           variants={slideUp}
           className="max-w-xl font-sans text-base font-light leading-relaxed text-foreground/65 sm:text-lg"
         >
-          Elite strength training, body transformation & nutrition coaching in Puthur, Trichy.
-          Train with Coach Dharun — in-person or online.
+          We don't just promise results — we prove them. From weight loss to muscle gain,
+          over 300 members in Trichy have shattered their limits. Two branches: KK Nagar & Puthur.
         </motion.p>
 
         {/* CTAs */}
@@ -153,7 +153,7 @@ export function HeroSection() {
             className="bg-gold px-9 py-6 font-display text-base font-bold tracking-wider uppercase text-background-alt hover:bg-gold-light transition-all duration-200 shadow-[0_0_30px_rgba(232,184,75,0.4)]"
             style={{ letterSpacing: "0.1em" }}
           >
-            <Link href="/book">Book a Session</Link>
+            <Link href="/#contact">Enquire Now →</Link>
           </Button>
           <Button
             asChild
@@ -175,9 +175,9 @@ export function HeroSection() {
           className="mt-20 grid grid-cols-3 divide-x divide-gold/10 border-t border-gold/10 pt-10"
         >
           {[
-            { value: "500K+", label: "Followers" },
-            { value: "2M+", label: "Views" },
-            { value: "1,200+", label: "Trained" },
+            { value: "300+", label: "Lives Transformed" },
+            { value: "2", label: "Branches in Trichy" },
+            { value: "5 AM", label: "Opens Daily" },
           ].map(({ value, label }) => (
             <div key={label} className="text-center px-4">
               <p

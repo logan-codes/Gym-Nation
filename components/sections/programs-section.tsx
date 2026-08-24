@@ -10,25 +10,47 @@ import Link from "next/link"
 // TODO: Update program details in docs/CONTENT.md
 const programs = [
   {
-    id: "strength",
-    eyebrow: "Foundation",
-    name: "Strength & Conditioning",
+    id: "weight-training",
+    eyebrow: "Strength",
+    name: "Weight Training",
     description:
-      "Build the base that elite athletes rely on. Progressive overload, movement pattern mastery, and periodised programming tailored to your goals.",
-    duration: "12 weeks",
-    groupSize: "1-on-1",
+      "Build real strength with expert-guided weight training. Progressive overload, proper form correction, and personalised plans for beginners to advanced lifters.",
+    duration: "Ongoing",
+    groupSize: "Group & 1-on-1",
     level: "All levels",
     highlight: true,
   },
   {
-    id: "body-recomp",
-    eyebrow: "Transformation",
-    name: "Body Recomposition",
+    id: "body-transformation",
+    eyebrow: "Flagship Program",
+    name: "90-Day Body Transformation",
     description:
-      "Simultaneous fat loss and muscle gain using Coach Dharun&apos;s signature dual-phase nutrition and training protocol.",
-    duration: "16 weeks",
-    groupSize: "Small group (6)",
-    level: "Intermediate",
+      "Our signature Fat-to-Fit program. Custom diet plan + intensive training for 90 days. Over 300 success stories in Trichy. Starting at \u20B97,777.",
+    duration: "90 Days",
+    groupSize: "Small group",
+    level: "All levels",
+    highlight: false,
+  },
+  {
+    id: "personal-training",
+    eyebrow: "1-on-1",
+    name: "Personal Training",
+    description:
+      "One-on-one expert coaching with personalised workouts, nutrition guidance, and real-time form correction from our certified personal trainers.",
+    duration: "Per session",
+    groupSize: "Strictly 1-on-1",
+    level: "All levels",
+    highlight: false,
+  },
+  {
+    id: "cardio",
+    eyebrow: "Cardio",
+    name: "Cardio Training",
+    description:
+      "Dedicated cardio zone with modern equipment. Structured HIIT and steady-state programs to burn fat, improve endurance, and boost cardiovascular health.",
+    duration: "Per session",
+    groupSize: "Open floor",
+    level: "All levels",
     highlight: false,
   },
   {
@@ -36,42 +58,20 @@ const programs = [
     eyebrow: "Remote",
     name: "Online Coaching",
     description:
-      "The full Gym Nation experience, anywhere in the world. Custom programming, weekly check-ins, and direct coach access.",
+      "Train anywhere in the world with a custom plan. Includes workout programming, diet plan, weekly check-ins, and direct coach access via WhatsApp.",
     duration: "Ongoing",
     groupSize: "Remote 1-on-1",
     level: "All levels",
     highlight: false,
   },
   {
-    id: "group",
-    eyebrow: "Community",
-    name: "Group Classes",
+    id: "yoga",
+    eyebrow: "Wellness",
+    name: "Yoga & Zumba Classes",
     description:
-      "High-intensity, expertly programmed group sessions with the Gym Nation community. The energy is unmatched.",
-    duration: "Per session",
-    groupSize: "Up to 15",
-    level: "All levels",
-    highlight: false,
-  },
-  {
-    id: "athlete",
-    eyebrow: "Elite",
-    name: "Competition Prep",
-    description:
-      "For those stepping on stage. Peak-week precision, posing coaching, and the support structure needed to compete at your best.",
-    duration: "20+ weeks",
-    groupSize: "Strictly 1-on-1",
-    level: "Advanced",
-    highlight: false,
-  },
-  {
-    id: "nutrition",
-    eyebrow: "Nutrition",
-    name: "Nutrition Consulting",
-    description:
-      "Evidence-based nutrition coaching with no fad diets. Sustainable, flexible, and built around your life.",
-    duration: "3–6 months",
-    groupSize: "1-on-1",
+      "Structured yoga and Zumba classes for flexibility, mental wellness, and active recovery. Expert-led sessions for all fitness backgrounds.",
+    duration: "Per class",
+    groupSize: "Group class",
     level: "All levels",
     highlight: false,
   },
@@ -100,8 +100,8 @@ export function ProgramsSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <SectionHeader
           eyebrow="Programs & Services"
-          title="Choose Your Battlefield"
-          subtitle="Every program is built around one truth: results come from intelligent training and brutal consistency."
+          title="Find Your Program"
+          subtitle="From monthly memberships to intensive transformation programs — GYM NATION has the right plan for every fitness goal."
           id="programs-heading"
         />
 
@@ -187,7 +187,7 @@ export function ProgramsSection() {
             size="lg"
             className="bg-gold px-10 font-sans font-semibold text-background-alt hover:bg-gold-light shadow-[0_0_20px_rgba(212,175,55,0.25)]"
           >
-            <Link href="/book">Book Session with Coach Dharun</Link>
+            <Link href="/#contact">Enquire About Membership</Link>
           </Button>
         </motion.div>
       </div>

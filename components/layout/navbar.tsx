@@ -4,16 +4,16 @@ import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X } from "lucide-react"
+import { Menu, X, MapPin, Phone } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Programs", href: "/#programs" },
+  { label: "Membership", href: "/#programs" },
   { label: "Calculators", href: "/#calculators" },
-  { label: "Book Session", href: "/book" },
-  { label: "Content", href: "/#content" },
+  { label: "Testimonials", href: "/#testimonials" },
   { label: "Contact", href: "/#contact" },
 ]
 
@@ -38,10 +38,43 @@ export function Navbar() {
 
   return (
     <>
+      {/* Top info bar — branch locations & phone (desktop only) */}
+      <div className="hidden lg:block bg-background-alt/95 border-b border-gold/10 py-2 text-xs font-medium tracking-wide text-muted-foreground fixed top-0 left-0 right-0 z-50">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
+          <div className="flex gap-6">
+            <a
+              href="https://www.google.com/maps/place/GYM+NATION+TRICHY/@10.7625443,78.6808598,16.82z"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-gold transition-colors"
+            >
+              <MapPin size={12} className="text-gold" aria-hidden="true" />
+              KK Nagar Branch
+            </a>
+            <a
+              href="https://maps.app.goo.gl/3AmBsAZuPhnzCVQm9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-gold transition-colors"
+            >
+              <MapPin size={12} className="text-gold" aria-hidden="true" />
+              Puthur Branch
+            </a>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Phone size={12} className="text-gold" aria-hidden="true" />
+            <span className="text-foreground/70">Keep in touch:</span>
+            <a href="tel:+917338775274" className="hover:text-gold transition-colors ml-1">+91 733 877 5274</a>
+            <span className="mx-1 text-foreground/30">/</span>
+            <a href="tel:+919597762773" className="hover:text-gold transition-colors">+91 95977 62773</a>
+          </div>
+        </div>
+      </div>
+
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-          scrolled ? "glass py-2.5 shadow-2xl" : "bg-transparent py-4",
+          "fixed left-0 right-0 z-40 transition-all duration-500",
+          scrolled ? "glass py-2.5 shadow-2xl top-0" : "bg-transparent py-4 lg:top-[36px] top-0",
         )}
         role="banner"
       >
