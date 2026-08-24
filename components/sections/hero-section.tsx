@@ -134,15 +134,15 @@ export function HeroSection() {
             {/* CTAs */}
             <motion.div
               variants={slideUp}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4"
             >
               <Button
                 asChild
                 size="lg"
-                className="bg-gold px-8 py-6 font-display text-base font-bold tracking-wider uppercase text-background-alt hover:bg-gold-light transition-all duration-200 shadow-[0_0_30px_rgba(232,184,75,0.35)] hover:scale-[1.02]"
+                className="bg-gold px-8 py-6 font-display text-base font-bold tracking-wider uppercase text-background-alt hover:bg-gold-light transition-all duration-200 shadow-[0_0_30px_rgba(232,184,75,0.35)] hover:scale-[1.02] justify-center"
                 style={{ letterSpacing: "0.08em" }}
               >
-                <Link href="/#contact" className="flex items-center gap-2">
+                <Link href="/#contact" className="flex items-center justify-center gap-2">
                   Enquire Now
                   <ArrowRight size={16} />
                 </Link>
@@ -151,10 +151,10 @@ export function HeroSection() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-gold/30 bg-card/60 px-7 py-6 font-display text-base font-bold tracking-wider uppercase text-foreground hover:border-gold/60 hover:bg-gold/10 backdrop-blur-sm"
+                className="border-gold/30 bg-card/60 px-7 py-6 font-display text-base font-bold tracking-wider uppercase text-foreground hover:border-gold/60 hover:bg-gold/10 backdrop-blur-sm justify-center"
                 style={{ letterSpacing: "0.08em" }}
               >
-                <Link href="/#programs" className="flex items-center gap-2">
+                <Link href="/#programs" className="flex items-center justify-center gap-2">
                   <Dumbbell size={16} className="text-gold" />
                   View Programs
                 </Link>
@@ -164,25 +164,25 @@ export function HeroSection() {
             {/* Quick Stats Counter Strip */}
             <motion.div
               variants={slideUp}
-              className="mt-10 grid grid-cols-3 gap-6 border-t border-gold/15 pt-6 w-full max-w-lg"
+              className="mt-10 grid grid-cols-3 gap-3 sm:gap-6 border-t border-gold/15 pt-6 w-full max-w-lg"
             >
               <div>
-                <p className="font-display text-3xl font-black text-gold">
+                <p className="font-display text-2xl sm:text-3xl font-black text-gold">
                   <CounterBadge text="300+" />
                 </p>
-                <p className="eyebrow mt-0.5 text-muted-foreground text-[10px]">Lives Transformed</p>
+                <p className="eyebrow mt-0.5 text-muted-foreground text-[9px] sm:text-[10px]">Lives Transformed</p>
               </div>
               <div>
-                <p className="font-display text-3xl font-black text-gold">
+                <p className="font-display text-2xl sm:text-3xl font-black text-gold">
                   <CounterBadge text="30+" />
                 </p>
-                <p className="eyebrow mt-0.5 text-muted-foreground text-[10px]">Imported Equipment</p>
+                <p className="eyebrow mt-0.5 text-muted-foreground text-[9px] sm:text-[10px]">Imported Equipment</p>
               </div>
               <div>
-                <p className="font-display text-3xl font-black text-gold">
+                <p className="font-display text-2xl sm:text-3xl font-black text-gold">
                   <CounterBadge text="500K+" />
                 </p>
-                <p className="eyebrow mt-0.5 text-muted-foreground text-[10px]">Social Community</p>
+                <p className="eyebrow mt-0.5 text-muted-foreground text-[9px] sm:text-[10px]">Social Community</p>
               </div>
             </motion.div>
           </motion.div>

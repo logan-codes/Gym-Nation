@@ -124,7 +124,7 @@ export function GallerySection() {
                     key={`row1-${item.id}-${idx}`}
                     type="button"
                     onClick={() => setLightboxIdx(item.id - 1)}
-                    className="group relative w-[220px] sm:w-[260px] shrink-0 aspect-[4/5] overflow-hidden rounded-xl border border-gold/20 bg-card shadow-md transition-all duration-300 hover:scale-105 hover:border-gold hover:shadow-[0_0_25px_rgba(232,184,75,0.35)]"
+                    className="group relative w-[180px] sm:w-[250px] shrink-0 aspect-[4/5] overflow-hidden rounded-xl border border-gold/20 bg-card shadow-md transition-all duration-300 hover:scale-105 hover:border-gold hover:shadow-[0_0_25px_rgba(232,184,75,0.35)]"
                   >
                     <Image
                       src={item.src}
@@ -161,7 +161,7 @@ export function GallerySection() {
                     key={`row2-${item.id}-${idx}`}
                     type="button"
                     onClick={() => setLightboxIdx(item.id - 1)}
-                    className="group relative w-[220px] sm:w-[260px] shrink-0 aspect-[4/5] overflow-hidden rounded-xl border border-gold/20 bg-card shadow-md transition-all duration-300 hover:scale-105 hover:border-gold hover:shadow-[0_0_25px_rgba(232,184,75,0.35)]"
+                    className="group relative w-[180px] sm:w-[250px] shrink-0 aspect-[4/5] overflow-hidden rounded-xl border border-gold/20 bg-card shadow-md transition-all duration-300 hover:scale-105 hover:border-gold hover:shadow-[0_0_25px_rgba(232,184,75,0.35)]"
                   >
                     <Image
                       src={item.src}

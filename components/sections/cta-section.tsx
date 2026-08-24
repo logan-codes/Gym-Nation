@@ -82,13 +82,13 @@ export function CtaSection() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-4">
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gold text-background-alt font-display font-black uppercase tracking-wider text-sm px-8 py-7 hover:bg-gold-light transition-all shadow-[0_0_30px_rgba(232,184,75,0.4)] hover:scale-105 rounded-xl"
+                  className="bg-gold text-background-alt font-display font-black uppercase tracking-wider text-sm px-8 py-6 sm:py-7 hover:bg-gold-light transition-all shadow-[0_0_30px_rgba(232,184,75,0.4)] hover:scale-105 rounded-xl justify-center"
                 >
-                  <Link href="/book" className="flex items-center gap-2">
+                  <Link href="/book" className="flex items-center justify-center gap-2">
                     Book Free Trial Session
                     <ArrowRight size={16} />
                   </Link>
@@ -98,9 +98,9 @@ export function CtaSection() {
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-gold/30 bg-card/80 px-6 py-7 font-display text-sm font-bold tracking-wider uppercase text-foreground hover:border-gold hover:bg-gold/10 rounded-xl backdrop-blur-sm"
+                  className="border-gold/30 bg-card/80 px-6 py-6 sm:py-7 font-display text-sm font-bold tracking-wider uppercase text-foreground hover:border-gold hover:bg-gold/10 rounded-xl backdrop-blur-sm justify-center"
                 >
-                  <a href="tel:+917338775274" className="flex items-center gap-2">
+                  <a href="tel:+917338775274" className="flex items-center justify-center gap-2">
                     <Phone size={15} className="text-gold" />
                     Call: +91 733 877 5274
                   </a>
@@ -110,13 +110,13 @@ export function CtaSection() {
                   asChild
                   variant="ghost"
                   size="lg"
-                  className="text-[#25D366] hover:bg-[#25D366]/10 px-4 py-7 font-display text-xs font-bold uppercase tracking-wider"
+                  className="text-[#25D366] hover:bg-[#25D366]/10 px-4 py-5 sm:py-7 font-display text-xs font-bold uppercase tracking-wider justify-center"
                 >
                   <a
                     href="https://wa.me/917338775274?text=Hi%20Coach%20Dharun,%20I%20want%20to%20join%20Gym%20Nation%20Trichy!"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2"
+                    className="flex items-center justify-center gap-2"
                   >
                     <MessageSquare size={16} />
                     WhatsApp Coach
