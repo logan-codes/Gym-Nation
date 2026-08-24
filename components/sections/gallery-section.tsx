@@ -6,29 +6,20 @@ import { motion, useInView, AnimatePresence } from "framer-motion"
 import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react"
 import { SectionHeader } from "@/components/ui/section-header"
 
-// Real transformation photos downloaded from gymnationtrichy.com/story/
-// story-3, story-4, story-11 returned 404 — they don't exist on the old server
-const galleryItems = [
-  { id: 1,  src: "/images/gallery/story-1.png",  label: "Transformation journey — GYM NATION member",       span: "col-span-2 row-span-2" },
-  { id: 2,  src: "/images/gallery/story-2.png",  label: "Before & after — weight loss result",              span: "" },
-  { id: 3,  src: "/images/gallery/story-5.png",  label: "Client success story — 90-Day program",            span: "" },
-  { id: 4,  src: "/images/gallery/story-6.png",  label: "Member transformation — strength training",        span: "" },
-  { id: 5,  src: "/images/gallery/story-7.png",  label: "Body recomposition — GYM NATION Trichy",          span: "" },
-  { id: 6,  src: "/images/gallery/story-8.png",  label: "Fat-to-fit transformation journey",               span: "col-span-2" },
-  { id: 7,  src: "/images/gallery/story-9.png",  label: "Client result — KK Nagar branch",                 span: "" },
-  { id: 8,  src: "/images/gallery/story-10.png", label: "Member success — Puthur branch",                  span: "" },
-  { id: 9,  src: "/images/gallery/story-12.png", label: "90-Day challenge — visible transformation",       span: "" },
-  { id: 10, src: "/images/gallery/story-13.png", label: "Weight loss journey — GYM NATION",                span: "" },
-  { id: 11, src: "/images/gallery/story-14.png", label: "Muscle gain transformation",                      span: "" },
-  { id: 12, src: "/images/gallery/story-15.png", label: "Coach Dharun's client — body transformation",    span: "" },
-  { id: 13, src: "/images/gallery/story-16.png", label: "Before & after — Puthur branch member",          span: "" },
-  { id: 14, src: "/images/gallery/story-17.png", label: "Transformation result — 300+ community",         span: "" },
-  { id: 15, src: "/images/gallery/story-18.png", label: "Client review — body transformation success",    span: "" },
-  { id: 16, src: "/images/gallery/story-19.png", label: "Fitness journey — GYM NATION Trichy",            span: "" },
-  { id: 17, src: "/images/gallery/story-20.png", label: "Member transformation — certified trainers",     span: "" },
-  { id: 18, src: "/images/gallery/story-21.png", label: "90-Day transformation — before & after",         span: "" },
-  { id: 19, src: "/images/gallery/story-22.png", label: "Success story — GYM NATION community",           span: "" },
-]
+// All 45 real transformation photos downloaded from gymnationtrichy.com/story/
+const jpgList = new Set([3, 4, 11, 23, 28, 45])
+
+const galleryItems = Array.from({ length: 45 }, (_, i) => {
+  const num = i + 1
+  const ext = jpgList.has(num) ? "jpg" : "png"
+  const span = num === 1 ? "col-span-2 row-span-2" : num === 6 ? "col-span-2" : ""
+  return {
+    id: num,
+    src: `/images/gallery/story-${num}.${ext}`,
+    label: `Transformation ${num} — GYM NATION Trichy`,
+    span,
+  }
+})
 
 // Show first 9 in the main grid (best visual coverage of the masonry layout)
 const gridItems = galleryItems.slice(0, 9)

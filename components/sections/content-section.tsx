@@ -49,7 +49,7 @@ const youtubeVideos = [
 ]
 
 // ─── Real client transformations — scraped live from gymnationtrichy.com
-// All 10 reels from @powerhouse_of_coachdharun (Coach Dharun's transformation account)
+// All 10 reels from @powerhouse_of_coachdharun with real downloaded cover thumbnails
 const instagramTransformations = [
   {
     id: "DSKhwZGETlR",
@@ -58,6 +58,7 @@ const instagramTransformations = [
     detail: "124 likes · Reel",
     type: "Reel",
     accent: "#E8B84B",
+    image: "/images/reels/cover-1.png",
   },
   {
     id: "DRSAhsbjxIs",
@@ -66,6 +67,7 @@ const instagramTransformations = [
     detail: "Reduced fatty liver & knee pain · 89 likes",
     type: "Reel",
     accent: "#E8321A",
+    image: "/images/reels/cover-2.png",
   },
   {
     id: "DQwhizGkp5u",
@@ -74,6 +76,7 @@ const instagramTransformations = [
     detail: "2.3K likes · Featured Reel",
     type: "Reel",
     accent: "#C8860B",
+    image: "/images/reels/cover-3.png",
   },
   {
     id: "DQYKja3k5oB",
@@ -82,6 +85,7 @@ const instagramTransformations = [
     detail: "450 likes · Reel",
     type: "Reel",
     accent: "#E8B84B",
+    image: "/images/reels/cover-4.png",
   },
   {
     id: "DQUKAd7E4gS",
@@ -90,6 +94,7 @@ const instagramTransformations = [
     detail: "5.6K likes · Top Reel",
     type: "Reel",
     accent: "#E8321A",
+    image: "/images/reels/cover-5.png",
   },
   {
     id: "DQIx3rzkTZ7",
@@ -98,6 +103,7 @@ const instagramTransformations = [
     detail: "124 likes · Reel",
     type: "Reel",
     accent: "#C8860B",
+    image: "/images/reels/cover-6.png",
   },
   {
     id: "DPwHzSTE8DV",
@@ -106,6 +112,7 @@ const instagramTransformations = [
     detail: "89 likes · Trained by @coach_dharun",
     type: "Reel",
     accent: "#E8B84B",
+    image: "/images/reels/cover-7.png",
   },
   {
     id: "DPszJQDEffL",
@@ -114,6 +121,7 @@ const instagramTransformations = [
     detail: "2.3K likes · Reel",
     type: "Reel",
     accent: "#E8321A",
+    image: "/images/reels/cover-8.png",
   },
   {
     id: "DPjHcPhE-vs",
@@ -122,6 +130,7 @@ const instagramTransformations = [
     detail: "450 likes · Reel",
     type: "Reel",
     accent: "#C8860B",
+    image: "/images/reels/cover-9.png",
   },
   {
     id: "DLuqanuTy17",
@@ -130,6 +139,7 @@ const instagramTransformations = [
     detail: "5.6K likes · Most Viral Reel",
     type: "Reel",
     accent: "#E8B84B",
+    image: "/images/reels/cover-10.png",
   },
 ]
 
@@ -158,7 +168,7 @@ function YouTubeCard({
   isInView: boolean
 }) {
   const [playing, setPlaying] = useState(false)
-  const thumbUrl = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`
+  const thumbUrl = `https://img.youtube.com/vi/${id}/hqdefault.jpg`
 
   return (
     <motion.div
@@ -304,7 +314,7 @@ export function ContentSection() {
           </p>
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {instagramTransformations.map(({ id, url, caption, detail, type, accent }, i) => (
+            {instagramTransformations.map(({ id, url, caption, detail, type, accent, image }, i) => (
               <motion.a
                 key={id}
                 custom={i}
@@ -315,15 +325,19 @@ export function ContentSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${caption}: ${detail}`}
-                className="group relative aspect-square overflow-hidden rounded-sm border border-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="group relative aspect-square overflow-hidden rounded-sm border border-gold/10 bg-background-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
-                {/* Gradient placeholder — styled with real accent colors */}
-                <div
-                  className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
-                  style={{
-                    background: `linear-gradient(135deg, ${accent}30 0%, ${accent}08 60%, #080909 100%)`,
-                  }}
+                {/* Real Reel Cover Thumbnail */}
+                <Image
+                  src={image}
+                  alt={caption}
+                  fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+
+                {/* Subtle dark gradient overlay for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background-alt/90 via-background-alt/20 to-transparent" />
 
                 {/* Diagonal stripe pattern for gym texture */}
                 <div className="absolute inset-0 stripe-accent opacity-60" />

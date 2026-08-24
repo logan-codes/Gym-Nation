@@ -21,33 +21,39 @@ const sansFont = Barlow({
 })
 
 export const metadata: Metadata = {
-  title: "Gym Nation | Coach Dharun · Puthur, Tiruchirappalli",
+  title: "GYM NATION Trichy | Best Gym & Fitness Center in Tiruchirappalli",
   description:
-    "Gym Nation by Coach Dharun in Puthur, Trichy. Elite strength conditioning, personal training, online coaching, BMI & diet planning at No.30,31, Aruna Nagar, Puthur.",
+    "GYM NATION is the leading gym and fitness center in Trichy (Tiruchirappalli), Tamil Nadu. Expert personal trainers, strength training, cardio, yoga, and 90-day body transformation programs. 300+ lives transformed. Branches in KK Nagar & Puthur.",
   keywords: [
-    "Gym Nation",
-    "Gym Nation Trichy",
-    "Coach Dharun",
-    "Gym Nation Puthur",
-    "Gym in Tiruchirappalli",
-    "personal training Trichy",
-    "fitness coaching Tamil Nadu",
-    "online fitness coaching",
-    "body transformation",
-    "BMI calculator",
-    "diet calculator",
+    "gym in Trichy",
+    "best gym Tiruchirappalli",
+    "fitness center Trichy",
+    "personal trainer Trichy",
+    "gym nation Trichy",
+    "body transformation Trichy",
+    "weight loss gym Trichy",
+    "strength training Trichy",
+    "cardio training Trichy",
+    "yoga classes Trichy",
+    "gym KK Nagar Trichy",
+    "gym Puthur Trichy",
+    "best fitness center Tamil Nadu",
+    "affordable gym membership Trichy",
+    "gym near me Trichy",
   ],
   openGraph: {
-    title: "Gym Nation | Coach Dharun · Puthur, Tiruchirappalli",
+    title: "GYM NATION Trichy | Best Gym & Fitness Center in Tiruchirappalli",
     description:
-      "Transform your physique with Coach Dharun at Gym Nation Puthur, Trichy. Online and offline personal coaching sessions available.",
+      "Transform your body at GYM NATION, Trichy's premier fitness center. Expert trainers, modern equipment, and proven results. 300+ lives transformed. Join now!",
     type: "website",
     locale: "en_IN",
+    siteName: "GYM NATION Trichy",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gym Nation | Coach Dharun · Trichy",
-    description: "Elite fitness coaching in Puthur, Tiruchirappalli by Coach Dharun.",
+    title: "GYM NATION Trichy | Best Gym & Fitness Center in Tiruchirappalli",
+    description:
+      "Transform your body at GYM NATION, Trichy's premier fitness center. 300+ lives transformed in KK Nagar & Puthur.",
   },
   robots: {
     index: true,

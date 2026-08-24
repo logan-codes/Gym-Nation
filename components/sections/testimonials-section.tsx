@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState, useEffect } from "react"
+import Image from "next/image"
 import { motion, useInView, AnimatePresence } from "framer-motion"
 import { Quote, ChevronLeft, ChevronRight } from "lucide-react"
 import { SectionHeader } from "@/components/ui/section-header"
@@ -9,47 +10,57 @@ const testimonials = [
   {
     id: 1,
     quote:
-      "Amazing gym experience! The trainers are friendly, professional, and always guide with proper techniques. The gym is clean, well-equipped, and super motivating.",
+      "Amazing gym experience! The trainers are friendly, professional, and always guide with proper techniques. The gym is clean, well-equipped, and super motivating. Big thanks to Coach Dharun bro and the entire team for the support ❤️‍🩹✨",
     name: "Tamil Selvan",
-    result: "Consistent progress with expert guidance",
+    role: "Member since 2023",
+    result: "Transformed with proper technique & motivation",
     program: "Strength Training",
-    rating: 4,
+    rating: 5,
+    avatar: "/images/testimonials/tamilselvan.png",
   },
   {
     id: 2,
     quote:
-      "One of the best gyms I&apos;ve been to! Clean space, well-maintained machines, and knowledgeable trainers who genuinely care about your progress.",
+      "One of the best gyms I&apos;ve been to! Clean space, well-maintained machines, and knowledgeable trainers who genuinely care about your progress. Thanks a lot to Coach DHARUN 😎 and trainers William &amp; Yogi brothers for treating us like family, not just clients ❤️‍🩹",
     name: "David",
-    result: "Exceptional gym environment & equipment",
+    role: "Gym Member",
+    result: "Treated like family, expert progress tracking",
     program: "General Fitness",
     rating: 5,
+    avatar: "/images/testimonials/david.png",
   },
   {
     id: 3,
     quote:
-      "The training is totally awesome! I was 98kg before joining and now I&apos;m 85kg. Feeling so happy! Thank you Gym Nation.",
-    name: "Ameer Khan",
-    result: "Lost 13kg — 98kg to 85kg",
-    program: "Body Transformation",
-    rating: 4,
+      "I joined Gym Nation Trichy last week. Training is really good and the ambience is superb. All the equipment is modern. My trainer Leo gives excellent training and shares lots of tips to improve my physique. Very satisfied with the experience!",
+    name: "Kulasekaran Kannan",
+    role: "Gym Member",
+    result: "Excellent training & modern equipment",
+    program: "Weight Training",
+    rating: 5,
+    avatar: "/images/testimonials/kulasekarankannan.png",
   },
   {
     id: 4,
     quote:
-      "Excellent trainers and great equipment. The 90-day transformation program is life-changing. I never imagined I could achieve these results in Trichy.",
-    name: "Priya S.",
-    result: "Completed 90-Day Fat-to-Fit program",
-    program: "90-Day Transformation",
+      "I&apos;m truly impressed! The facilities are top-notch and well-maintained. The gym is clean, well-organized, and easy to navigate with plenty of space for cardio, weights, and stretching. No waiting for machines at all! Highly recommend this place.",
+    name: "Samu Vel",
+    role: "Gym Member",
+    result: "Clean space & no waiting for machines",
+    program: "Cardio & Conditioning",
     rating: 5,
+    avatar: "/images/testimonials/SamuVel.png",
   },
   {
     id: 5,
     quote:
-      "GYM NATION has two branches which makes it very convenient. The KK Nagar branch is top-notch. Staff are helpful and the atmosphere pushes you to do better every day.",
-    name: "Karthik R.",
-    result: "Regular member, KK Nagar branch",
-    program: "Cardio & Conditioning",
+      "I was worried about my weight and joined Gym Nation on my friend&apos;s suggestion. The training is totally awesome! My trainer Jero William&apos;s training style is amazing. I was 98kg before joining and now I&apos;m 85kg. Feeling so happy! Thank you Gym Nation ♥️",
+    name: "Ameer Khan",
+    role: "Gym Member",
+    result: "Lost 13kg — 98kg to 85kg",
+    program: "Body Transformation",
     rating: 5,
+    avatar: "/images/testimonials/AmeerKhan.png",
   },
 ]
 
@@ -135,18 +146,31 @@ export function TestimonialsSection() {
                     className="font-display text-2xl font-light italic leading-snug text-foreground/90 lg:text-3xl"
                     dangerouslySetInnerHTML={{ __html: `&ldquo;${t.quote}&rdquo;` }}
                   />
-                  <footer className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <p className="font-sans text-sm font-medium text-foreground">
-                        {t.name}
-                      </p>
-                      <p className="eyebrow mt-0.5 text-gold-muted">
-                        {t.program}
-                      </p>
-                      <StarRating count={t.rating} />
+                  <footer className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="flex items-center gap-4">
+                      {t.avatar && (
+                        <div className="relative size-14 shrink-0 overflow-hidden rounded-full border-2 border-gold/40">
+                          <Image
+                            src={t.avatar}
+                            alt={t.name}
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <p className="font-sans text-base font-semibold text-foreground">
+                          {t.name}
+                        </p>
+                        <p className="eyebrow mt-0.5 text-gold">
+                          {t.role} · {t.program}
+                        </p>
+                        <StarRating count={t.rating} />
+                      </div>
                     </div>
-                    <div className="rounded-full border border-gold/20 px-4 py-2 text-center">
-                      <p className="font-sans text-xs text-gold">{t.result}</p>
+                    <div className="rounded-full border border-gold/20 bg-gold/5 px-4 py-2 text-center">
+                      <p className="font-sans text-xs font-semibold text-gold">{t.result}</p>
                     </div>
                   </footer>
                 </blockquote>
@@ -195,7 +219,7 @@ export function TestimonialsSection() {
 
         {/* All testimonials mini-grid */}
         <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-5">
-          {testimonials.map(({ id, name, result, rating }, i) => (
+          {testimonials.map(({ id, name, result, rating, avatar }, i) => (
             <motion.button
               key={id}
               type="button"
@@ -205,19 +229,32 @@ export function TestimonialsSection() {
               transition={{ delay: 0.3 + i * 0.07, duration: 0.6 }}
               aria-label={`View testimonial from ${name}`}
               aria-current={i === current ? "true" : undefined}
-              className={`rounded-sm border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+              className={`flex items-start gap-3 rounded-sm border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 i === current
                   ? "border-gold/40 bg-card gold-glow"
                   : "border-gold/10 bg-card/50 hover:border-gold/25"
               }`}
             >
-              <p className="font-sans text-xs font-medium text-foreground">
-                {name}
-              </p>
-              <p className="eyebrow mt-1 text-gold-muted/80 line-clamp-1">
-                {result}
-              </p>
-              <StarRating count={rating} />
+              {avatar && (
+                <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-gold/30">
+                  <Image
+                    src={avatar}
+                    alt={name}
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div className="min-w-0">
+                <p className="font-sans text-xs font-medium text-foreground truncate">
+                  {name}
+                </p>
+                <p className="eyebrow mt-0.5 text-gold-muted/80 line-clamp-1">
+                  {result}
+                </p>
+                <StarRating count={rating} />
+              </div>
             </motion.button>
           ))}
         </div>

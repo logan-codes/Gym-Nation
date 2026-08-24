@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef } from "react"
+import Image from "next/image"
 import { motion, useInView, type Variants } from "framer-motion"
 import { TrendingUp, Users } from "lucide-react"
 import { YoutubeIcon, InstagramIcon } from "@/components/ui/social-icons"
@@ -131,31 +132,29 @@ export function AboutSection() {
 
           {/* Right — stats grid */}
           <div>
-            {/* Decorative asymmetric image placeholder */}
+            {/* Coach Dharun & Gym Nation photo */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-              className="relative mb-10 aspect-[4/5] overflow-hidden rounded-sm"
+              className="group relative mb-10 aspect-[4/5] overflow-hidden rounded-sm border border-gold/20"
             >
-              {/* Gym Nation brand visual */}
-              <div
-                className="absolute inset-0 flex items-end"
-                style={{
-                  background:
-                    "linear-gradient(160deg, #12150E 0%, #0B0D08 40%, #B8860B22 100%)",
-                }}
-                aria-label="GYM NATION gym floor"
-              >
-                <div className="absolute inset-0 border border-gold/10" />
-                <div className="w-full border-t border-gold/20 bg-background-alt/80 p-6 backdrop-blur-sm">
-                  <p className="font-display text-lg font-light text-foreground">
-                    GYM NATION Trichy
-                  </p>
-                  <p className="eyebrow text-gold-muted">
-                    Tiruchirappalli&apos;s Premier Fitness Center
-                  </p>
-                </div>
+              <Image
+                src="/images/about/aboutGym.jpg"
+                alt="Coach Dharun at GYM NATION Trichy"
+                fill
+                sizes="(max-width: 768px) 100vw, 500px"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background-alt via-background-alt/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 border-t border-gold/20 bg-background-alt/80 p-6 backdrop-blur-sm">
+                <p className="font-display text-xl font-bold uppercase tracking-wider text-foreground">
+                  Coach Dharun
+                </p>
+                <p className="eyebrow text-gold">
+                  Founder &amp; Head Coach · GYM NATION Trichy
+                </p>
               </div>
             </motion.div>
 
