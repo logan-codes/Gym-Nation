@@ -55,6 +55,15 @@ export const metadata: Metadata = {
     description:
       "Transform your body at GYM NATION, Trichy's premier fitness center. 300+ lives transformed in KK Nagar & Puthur.",
   },
+  icons: {
+    icon: [
+      { url: "/images/logo.png", type: "image/png" },
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
   robots: {
     index: true,
     follow: true,

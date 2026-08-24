@@ -1,17 +1,12 @@
 "use client"
 
 import * as React from "react"
-import dynamic from "next/dynamic"
+import Image from "next/image"
 import Link from "next/link"
-import { motion, useReducedMotion, type Variants } from "framer-motion"
-import { ArrowDown, Dumbbell, Flame, Zap } from "lucide-react"
+import { motion, type Variants } from "framer-motion"
+import { ArrowRight, Dumbbell, Flame, MapPin, Sparkles, Trophy, Users, Zap, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-// Lazy-load the canvas animation — never SSR'd
-const ParticleField = dynamic(
-  () => import("@/components/three/particle-field").then((m) => m.ParticleField),
-  { ssr: false, loading: () => null },
-)
+import { CounterBadge } from "@/components/ui/animated-counter"
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -22,193 +17,257 @@ const containerVariants: Variants = {
 }
 
 const slideUp: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 35 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-  },
-}
-
-const slideRight: Variants = {
-  hidden: { opacity: 0, x: -30 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   },
 }
 
 export function HeroSection() {
-  const prefersReducedMotion = useReducedMotion()
+  const videoRef = React.useRef<HTMLVideoElement>(null)
 
   return (
     <section
       id="hero"
-      className="relative flex min-h-svh items-center justify-center overflow-hidden bg-background-alt"
+      className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-background-alt pt-20 pb-16 lg:pt-24 lg:pb-20"
       aria-label="Hero section"
     >
-      {/* Speed-line canvas animation */}
-      <div className="absolute inset-0 z-0" aria-hidden="true" role="presentation">
-        {!prefersReducedMotion && <ParticleField />}
+      {/* ── Background Video & Ambience ─────────────────────────────── */}
+      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        {/* Real Gym Nation Workout Video */}
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover scale-105 opacity-35 transition-opacity duration-1000 filter brightness-[0.7] contrast-[1.1]"
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
 
-        {/* Vignette overlay — keeps text readable */}
+        {/* Multi-layered cinematic gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background-alt via-background-alt/85 to-background-alt/90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background-alt/80" />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 90% 80% at 50% 55%, transparent 0%, rgba(8,9,9,0.6) 50%, rgba(8,9,9,0.97) 100%)",
+              "radial-gradient(ellipse 70% 60% at 50% 40%, rgba(232, 184, 75, 0.08) 0%, transparent 70%)",
           }}
         />
 
-        {/* Bottom dark fade */}
+        {/* Subtle grid lines for athletic structure */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-40"
-          style={{ background: "linear-gradient(to top, rgba(8,9,9,1), transparent)" }}
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #E8B84B 1px, transparent 1px), linear-gradient(to bottom, #E8B84B 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
         />
       </div>
 
-      {/* Reduced-motion fallback */}
-      {prefersReducedMotion && (
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 100% 100% at 50% 0%, rgba(232,184,75,0.1) 0%, transparent 60%)",
-          }}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Left accent bar — gym design element */}
-      <motion.div
-        className="absolute left-0 top-0 bottom-0 w-1 z-10"
-        style={{ background: "linear-gradient(to bottom, transparent, #E8321A, #E8B84B, transparent)" }}
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
-        aria-hidden="true"
-      />
-
-      {/* Content */}
-      <motion.div
-        className="relative z-10 mx-auto max-w-6xl px-6 py-24 lg:px-10"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Eyebrow — location badge */}
-        <motion.div variants={slideRight} className="flex items-center gap-3 mb-5">
-          <Flame size={14} className="text-power-red" aria-hidden="true" />
-          <p className="eyebrow text-gold">
-            GYM NATION Trichy · KK Nagar & Puthur · Best Gym in Tiruchirappalli
-          </p>
-        </motion.div>
-
-        {/* Main headline — massive, gym-poster style */}
-        <motion.div variants={slideUp}>
-          <h1
-            className="font-display leading-none tracking-tight text-foreground"
-            style={{ fontSize: "clamp(3.5rem, 13vw, 9rem)", fontWeight: 900, lineHeight: 0.92 }}
-          >
-            <span className="block">300+ LIVES</span>
-            <span className="block text-gold-shimmer">TRANSFORMED</span>
-            <span className="block">& COUNTING</span>
-          </h1>
-        </motion.div>
-
-        {/* Power bar — decorative */}
-        <motion.div
-          variants={slideUp}
-          className="mt-6 mb-8 flex items-center gap-3"
-        >
-          <div
-            className="h-1 w-20 rounded-full"
-            style={{ background: "linear-gradient(90deg, #E8321A, #E8B84B)" }}
-          />
-          <Dumbbell size={16} className="text-gold-muted" aria-hidden="true" />
-          <div
-            className="h-px w-12 rounded-full opacity-40"
-            style={{ background: "#E8B84B" }}
-          />
-        </motion.div>
-
-        {/* Sub headline */}
-        <motion.p
-          variants={slideUp}
-          className="max-w-xl font-sans text-base font-light leading-relaxed text-foreground/65 sm:text-lg"
-        >
-          We don't just promise results — we prove them. From weight loss to muscle gain,
-          over 300 members in Trichy have shattered their limits. Two branches: KK Nagar & Puthur.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          variants={slideUp}
-          className="mt-10 flex flex-wrap items-center gap-4"
-        >
-          <Button
-            asChild
-            size="lg"
-            className="bg-gold px-9 py-6 font-display text-base font-bold tracking-wider uppercase text-background-alt hover:bg-gold-light transition-all duration-200 shadow-[0_0_30px_rgba(232,184,75,0.4)]"
-            style={{ letterSpacing: "0.1em" }}
-          >
-            <Link href="/#contact">Enquire Now →</Link>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="group border-gold/25 bg-transparent px-9 py-6 font-display text-base font-bold tracking-wider uppercase text-foreground hover:border-gold/50 hover:bg-gold/5"
-            style={{ letterSpacing: "0.1em" }}
-          >
-            <Link href="/#calculators" className="flex items-center gap-2">
-              <Zap size={15} className="text-gold" aria-hidden="true" />
-              BMI & Diet Calc
-            </Link>
-          </Button>
-        </motion.div>
-
-        {/* Stats strip — 3 power numbers */}
-        <motion.div
-          variants={slideUp}
-          className="mt-20 grid grid-cols-3 divide-x divide-gold/10 border-t border-gold/10 pt-10"
-        >
-          {[
-            { value: "300+", label: "Lives Transformed" },
-            { value: "2", label: "Branches in Trichy" },
-            { value: "5 AM", label: "Opens Daily" },
-          ].map(({ value, label }) => (
-            <div key={label} className="text-center px-4">
-              <p
-                className="font-display font-black text-gold-gradient"
-                style={{ fontSize: "clamp(1.8rem, 5vw, 3rem)", lineHeight: 1 }}
-              >
-                {value}
-              </p>
-              <p className="eyebrow mt-2 text-muted-foreground">{label}</p>
-            </div>
-          ))}
-        </motion.div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      {!prefersReducedMotion && (
-        <motion.div
-          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 0.6 }}
-          aria-hidden="true"
-        >
+      {/* ── Main Hero Content ────────────────────────────────────────── */}
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 w-full">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          
+          {/* Left Column — Core Copy & CTAs */}
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            className="lg:col-span-7 xl:col-span-7 flex flex-col items-start"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
           >
-            <ArrowDown size={18} className="text-gold/40" />
+            {/* Top Badges: Brand & Branches */}
+            <motion.div variants={slideUp} className="flex flex-wrap items-center gap-2.5 mb-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold backdrop-blur-md">
+                <Flame size={13} className="text-power-red" />
+                Trichy&apos;s #1 Gym &amp; Fitness Hub
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted-foreground backdrop-blur-md">
+                <MapPin size={12} className="text-gold-muted" />
+                KK Nagar &amp; Puthur Branches
+              </span>
+            </motion.div>
+
+            {/* Main Headline */}
+            <motion.h1
+              variants={slideUp}
+              className="font-display font-black uppercase tracking-tight text-foreground text-left"
+              style={{
+                fontSize: "clamp(2.75rem, 7.5vw, 6rem)",
+                lineHeight: 0.95,
+              }}
+            >
+              <span className="block text-foreground">WE DON&apos;T PROMISE</span>
+              <span className="block text-gold-shimmer">RESULTS.</span>
+              <span className="block text-foreground">WE PROVE THEM.</span>
+            </motion.h1>
+
+            {/* Subtitle */}
+            <motion.p
+              variants={slideUp}
+              className="mt-6 max-w-xl font-sans text-base leading-relaxed text-foreground/75 sm:text-lg text-left"
+            >
+              From drastic fat loss to championship muscle gain, over <span className="font-semibold text-foreground">300+ members in Trichy</span> have shattered their limits with Coach Dharun and our certified trainers across <span className="text-gold font-medium">KK Nagar &amp; Puthur</span>.
+            </motion.p>
+
+            {/* Key feature checkmarks */}
+            <motion.div variants={slideUp} className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-foreground/80">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-gold" />
+                <span>30+ Imported Machines</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-gold" />
+                <span>Certified Personal Trainers</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-gold" />
+                <span>Opens Daily from 5:00 AM</span>
+              </div>
+            </motion.div>
+
+            {/* CTAs */}
+            <motion.div
+              variants={slideUp}
+              className="mt-8 flex flex-wrap items-center gap-4"
+            >
+              <Button
+                asChild
+                size="lg"
+                className="bg-gold px-8 py-6 font-display text-base font-bold tracking-wider uppercase text-background-alt hover:bg-gold-light transition-all duration-200 shadow-[0_0_30px_rgba(232,184,75,0.35)] hover:scale-[1.02]"
+                style={{ letterSpacing: "0.08em" }}
+              >
+                <Link href="/#contact" className="flex items-center gap-2">
+                  Enquire Now
+                  <ArrowRight size={16} />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-gold/30 bg-card/60 px-7 py-6 font-display text-base font-bold tracking-wider uppercase text-foreground hover:border-gold/60 hover:bg-gold/10 backdrop-blur-sm"
+                style={{ letterSpacing: "0.08em" }}
+              >
+                <Link href="/#programs" className="flex items-center gap-2">
+                  <Dumbbell size={16} className="text-gold" />
+                  View Programs
+                </Link>
+              </Button>
+            </motion.div>
+
+            {/* Quick Stats Counter Strip */}
+            <motion.div
+              variants={slideUp}
+              className="mt-10 grid grid-cols-3 gap-6 border-t border-gold/15 pt-6 w-full max-w-lg"
+            >
+              <div>
+                <p className="font-display text-3xl font-black text-gold">
+                  <CounterBadge text="300+" />
+                </p>
+                <p className="eyebrow mt-0.5 text-muted-foreground text-[10px]">Lives Transformed</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl font-black text-gold">
+                  <CounterBadge text="30+" />
+                </p>
+                <p className="eyebrow mt-0.5 text-muted-foreground text-[10px]">Imported Equipment</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl font-black text-gold">
+                  <CounterBadge text="500K+" />
+                </p>
+                <p className="eyebrow mt-0.5 text-muted-foreground text-[10px]">Social Community</p>
+              </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      )}
+
+          {/* Right Column — Coach Dharun Solo Cutout & Visual Proof Card */}
+          <motion.div
+            className="lg:col-span-5 xl:col-span-5 relative flex flex-col items-center justify-center"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Glow backing */}
+            <div className="absolute -inset-4 rounded-2xl bg-gradient-to-b from-gold/20 via-gold/5 to-transparent blur-2xl opacity-60" />
+
+            {/* Coach Solo Image Card */}
+            <div className="relative w-full max-w-md overflow-hidden rounded-xl border border-gold/30 bg-gradient-to-b from-card/90 to-background-alt/95 p-2 shadow-2xl backdrop-blur-md">
+              
+              {/* Image Frame */}
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-background-alt">
+                <Image
+                  src="/images/about/story.png"
+                  alt="Coach Dharun — Founder & Head Coach at GYM NATION Trichy"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 420px"
+                  className="object-contain object-bottom transition-transform duration-700 hover:scale-105"
+                  priority
+                />
+                
+                {/* Dark gradient fade on bottom */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background-alt via-transparent to-transparent opacity-80" />
+
+                {/* Floating Transformation Badge */}
+                <div className="absolute top-3 right-3 rounded-lg border border-gold/40 bg-background-alt/90 px-3 py-1.5 shadow-lg backdrop-blur-md">
+                  <div className="flex items-center gap-1.5">
+                    <Trophy size={14} className="text-gold" />
+                    <span className="font-display text-xs font-bold uppercase tracking-wider text-foreground">
+                      Golden Boy of Trichy
+                    </span>
+                  </div>
+                </div>
+
+                {/* Floating Social Badge */}
+                <div className="absolute bottom-16 left-3 rounded-lg border border-gold/30 bg-background-alt/90 px-3 py-1.5 shadow-lg backdrop-blur-md">
+                  <p className="font-display text-xs font-bold uppercase text-gold">Coach Dharun</p>
+                  <p className="text-[10px] text-muted-foreground">Founder &amp; Head Coach</p>
+                </div>
+              </div>
+
+              {/* Bottom Card Summary */}
+              <div className="p-4 pt-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-display text-base font-bold uppercase tracking-wide text-foreground">
+                      Dharneshvar Vetrivelan
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Bishop Heber College Trainer · Myprotein India Partner
+                    </p>
+                  </div>
+                  <Link
+                    href="/#ourstory"
+                    className="inline-flex size-8 items-center justify-center rounded-full bg-gold/10 text-gold hover:bg-gold hover:text-background-alt transition-colors"
+                    aria-label="Read Coach Dharun's story"
+                  >
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating Branch Pills below card */}
+            <div className="mt-4 flex w-full max-w-md items-center justify-between gap-3">
+              <div className="flex-1 rounded-md border border-gold/15 bg-card/80 p-2.5 text-center backdrop-blur-sm">
+                <p className="text-[11px] font-bold text-foreground uppercase tracking-wider">KK Nagar</p>
+                <p className="text-[10px] text-gold-muted">Biggest Gym in Area</p>
+              </div>
+              <div className="flex-1 rounded-md border border-gold/15 bg-card/80 p-2.5 text-center backdrop-blur-sm">
+                <p className="text-[11px] font-bold text-foreground uppercase tracking-wider">Puthur Branch</p>
+                <p className="text-[10px] text-gold-muted">Elite Training Facility</p>
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
+      </div>
     </section>
   )
 }

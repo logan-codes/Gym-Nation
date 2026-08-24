@@ -7,6 +7,7 @@ import { ProgramsSection } from "@/components/sections/programs-section"
 import { CalculatorsSection } from "@/components/sections/calculators-section"
 import { TestimonialsSection } from "@/components/sections/testimonials-section"
 import { GallerySection } from "@/components/sections/gallery-section"
+import { CtaSection } from "@/components/sections/cta-section"
 import { ContactSection } from "@/components/sections/contact-section"
 
 export default function HomePage() {
@@ -21,6 +22,7 @@ export default function HomePage() {
         <CalculatorsSection />
         <TestimonialsSection />
         <GallerySection />
+        <CtaSection />
         <ContactSection />
       </main>
       <Footer />
