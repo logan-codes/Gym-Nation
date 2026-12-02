@@ -1,60 +1,15 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 import Image from "next/image"
-import { motion, useInView, AnimatePresence, type Variants } from "framer-motion"
-import { Play, ExternalLink, Flame, Sparkles, ChevronLeft, ChevronRight, Eye, Heart, Trophy } from "lucide-react"
-import { YoutubeIcon, InstagramIcon } from "@/components/ui/social-icons"
+import { motion, useInView } from "framer-motion"
+import { Play, ExternalLink, Sparkles, Heart } from "lucide-react"
+import { InstagramIcon } from "@/components/ui/social-icons"
 import { SectionHeader } from "@/components/ui/section-header"
 import { CounterBadge } from "@/components/ui/animated-counter"
 
-// ─── Real verified YouTube videos from Coach Dharun's official channel (@COACHDHARUN)
-const youtubeVideos = [
-  {
-    id: "7v-o1g78dA0",
-    title: "WEEK-1 Complete Guide | Workout Routine & Transformation",
-    views: "185K views",
-    tag: "Workout Routine",
-    category: "Guide",
-  },
-  {
-    id: "Bh6U3iOt4vI",
-    title: "Best CHRISTMAS TREE Workout | Back Day at Gym Nation",
-    views: "120K views",
-    tag: "Back Workout",
-    category: "Workout",
-  },
-  {
-    id: "XkiCuSU3_sc",
-    title: "My TRICEP SECRET Revealed | Special Equipment at Gym Nation",
-    views: "98K views",
-    tag: "Tricep Training",
-    category: "Technique",
-  },
-  {
-    id: "bcb9bcDoKbE",
-    title: "SHOULDER SECRET Revealed | Special Equipment Gym Nation",
-    views: "115K views",
-    tag: "Shoulder Workout",
-    category: "Technique",
-  },
-  {
-    id: "7VnZ7KHkN8E",
-    title: "My GYM TOUR 😍 | Gym Nation Trichy — KK Nagar Biggest Gym",
-    views: "210K views",
-    tag: "Gym Tour",
-    category: "Facility",
-  },
-  {
-    id: "agbGl5sNBFg",
-    title: "Naresh Surya Classic | Men's Physique Transformation",
-    views: "140K views",
-    tag: "Bodybuilding",
-    category: "Motivation",
-  },
-]
 
-// ─── Real client transformations from @powerhouse_of_coachdharun
+
 const instagramTransformations = [
   {
     id: "DSKhwZGETlR",
@@ -152,26 +107,9 @@ export function ContentSection() {
   const ref = useRef<HTMLElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-10%" })
 
-  // Active YouTube video in the featured Cinema Player
-  const [selectedYtIndex, setSelectedYtIndex] = useState(0)
-  const [isPlayingCinema, setIsPlayingCinema] = useState(false)
-
-  // Reel Carousel scroll index
-  const [reelIndex, setReelIndex] = useState(0)
-
-  const activeVideo = youtubeVideos[selectedYtIndex]
-
-  const nextReel = () => {
-    setReelIndex((prev) => (prev + 1 >= instagramTransformations.length - 2 ? 0 : prev + 1))
-  }
-
-  const prevReel = () => {
-    setReelIndex((prev) => (prev - 1 < 0 ? instagramTransformations.length - 3 : prev - 1))
-  }
-
   return (
     <section
-      id="content"
+      id="instagram"
       ref={ref}
       className="section-pad bg-background-alt overflow-hidden relative"
       aria-labelledby="content-heading"
@@ -184,180 +122,25 @@ export function ContentSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <SectionHeader
-            eyebrow="Watch &amp; Follow"
-            title="Real Training. Real Proof."
-            subtitle="Explore Coach Dharun's official training videos and viral client transformations across YouTube &amp; Instagram."
+            eyebrow="@powerhouse_of_coachdharun"
+            title="Transformations on Instagram"
+            subtitle="Real client transformations — unfiltered. Follow for daily fitness content by Coach Dharun."
             id="content-heading"
           />
           <div className="flex items-center gap-4 shrink-0 pb-2">
             <div className="rounded-lg border border-gold/25 bg-card/80 px-4 py-2.5 backdrop-blur-md text-right">
               <p className="font-display text-2xl font-black text-gold">
-                <CounterBadge text="333K+" />
-              </p>
-              <p className="eyebrow text-[10px] text-muted-foreground">YouTube Subscribers</p>
-            </div>
-            <div className="rounded-lg border border-gold/25 bg-card/80 px-4 py-2.5 backdrop-blur-md text-right">
-              <p className="font-display text-2xl font-black text-gold">
                 <CounterBadge text="500K+" />
               </p>
-              <p className="eyebrow text-[10px] text-muted-foreground">Social Community</p>
+              <p className="eyebrow text-[10px] text-muted-foreground">Instagram Followers</p>
             </div>
           </div>
-        </div>
-
-        {/* ════════════════════════════════════════════════════════════════
-            YOUTUBE SECTION — Interactive Spotlight Cinema Player + Cards
-        ════════════════════════════════════════════════════════════════ */}
-        <div className="mt-14">
-          <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <YoutubeIcon className="h-5 w-5 text-power-red" />
-              <p className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
-                Featured Cinema Player · @coachdharun
-              </p>
-            </div>
-            <span className="text-xs text-muted-foreground hidden sm:inline-block">
-              Click any video card below to switch player
-            </span>
-          </div>
-
-          {/* Cinema Player Stage */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.7 }}
-            className="relative overflow-hidden rounded-xl border-2 border-gold/30 bg-card shadow-2xl"
-          >
-            <div className="grid lg:grid-cols-12">
-              
-              {/* Main Player Screen (8 cols) */}
-              <div className="lg:col-span-8 relative aspect-video bg-black overflow-hidden group">
-                {isPlayingCinema ? (
-                  <iframe
-                    src={`https://www.youtube.com/embed/${activeVideo.id}?autoplay=1&rel=0`}
-                    title={activeVideo.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                ) : (
-                  <div
-                    onClick={() => setIsPlayingCinema(true)}
-                    className="relative h-full w-full cursor-pointer overflow-hidden"
-                  >
-                    <Image
-                      src={`https://img.youtube.com/vi/${activeVideo.id}/hqdefault.jpg`}
-                      alt={activeVideo.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90"
-                      priority
-                      unoptimized
-                    />
-                    
-                    {/* Dark gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                    {/* Animated Pulsing Play Button */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="relative flex items-center justify-center">
-                        <motion.div
-                          animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
-                          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                          className="absolute size-20 rounded-full bg-gold/40"
-                        />
-                        <div className="relative flex size-16 items-center justify-center rounded-full bg-gold text-background-alt shadow-[0_0_35px_rgba(232,184,75,0.7)] transition-transform duration-300 group-hover:scale-110">
-                          <Play size={24} className="fill-current translate-x-0.5" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Overlay Title Bar */}
-                    <div className="absolute bottom-0 left-0 right-0 p-6 backdrop-blur-sm bg-gradient-to-t from-black/90 to-transparent">
-                      <span className="rounded-sm bg-gold px-2.5 py-0.5 font-display text-xs font-bold uppercase text-background-alt">
-                        {activeVideo.tag}
-                      </span>
-                      <h3 className="mt-2 font-display text-xl font-bold uppercase tracking-wide text-white sm:text-2xl">
-                        {activeVideo.title}
-                      </h3>
-                      <div className="mt-1 flex items-center gap-3 text-xs text-gold-light">
-                        <span className="flex items-center gap-1">
-                          <Eye size={13} /> {activeVideo.views}
-                        </span>
-                        <span>·</span>
-                        <span>Coach Dharun Official</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Video Queue / Selector Sidebar (4 cols) */}
-              <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-gold/15 bg-background-alt/90 p-4 flex flex-col justify-between">
-                <div>
-                  <p className="eyebrow text-gold mb-3 px-2">Select Video Playlist ({youtubeVideos.length})</p>
-                  <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
-                    {youtubeVideos.map((video, idx) => (
-                      <button
-                        key={video.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedYtIndex(idx)
-                          setIsPlayingCinema(true)
-                        }}
-                        className={`w-full text-left p-2.5 rounded-lg border transition-all flex items-center gap-3 ${
-                          selectedYtIndex === idx
-                            ? "border-gold bg-gold/10 shadow-[0_0_15px_rgba(232,184,75,0.15)]"
-                            : "border-gold/10 hover:border-gold/30 hover:bg-card"
-                        }`}
-                      >
-                        <div className="relative size-14 shrink-0 rounded overflow-hidden bg-black">
-                          <Image
-                            src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
-                            alt={video.title}
-                            fill
-                            className="object-cover"
-                            unoptimized
-                          />
-                          {selectedYtIndex === idx && (
-                            <div className="absolute inset-0 bg-gold/25 flex items-center justify-center">
-                              <Play size={14} className="text-white fill-current" />
-                            </div>
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <span className="text-[10px] uppercase font-bold text-gold-muted block truncate">
-                            {video.tag}
-                          </span>
-                          <p className="font-sans text-xs font-semibold text-foreground line-clamp-1">
-                            {video.title}
-                          </p>
-                          <p className="text-[10px] text-muted-foreground mt-0.5">{video.views}</p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <a
-                  href="https://www.youtube.com/@coachdharun?sub_confirmation=1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 flex items-center justify-center gap-2 rounded-md bg-power-red px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-red-700 shadow-md"
-                >
-                  <YoutubeIcon className="h-4 w-4" />
-                  Subscribe to @coachdharun (646+ Videos)
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-
-            </div>
-          </motion.div>
         </div>
 
         {/* ════════════════════════════════════════════════════════════════
             INSTAGRAM SECTION — Infinite Side-Scrolling Reels Marquee
         ════════════════════════════════════════════════════════════════ */}
-        <div className="mt-24">
+        <div className="mt-14">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2 mb-1">
@@ -439,7 +222,7 @@ export function ContentSection() {
             </div>
           </div>
 
-          {/* Social Follow Actions */}
+          {/* Social Follow Action */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href="https://www.instagram.com/powerhouse_of_coachdharun/"
@@ -449,16 +232,6 @@ export function ContentSection() {
             >
               <InstagramIcon className="h-4 w-4" />
               Follow @powerhouse_of_coachdharun
-              <ExternalLink size={12} />
-            </a>
-            <a
-              href="https://www.instagram.com/gymnation_trichy/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-card px-6 py-3 font-display text-xs font-bold uppercase tracking-wider text-foreground transition-all duration-200 hover:border-gold hover:text-gold hover:scale-105"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              Follow @gymnation_trichy
               <ExternalLink size={12} />
             </a>
           </div>

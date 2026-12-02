@@ -106,8 +106,8 @@ export function TestimonialsSection() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <SectionHeader
-          eyebrow="Transformations"
-          title="The Results Speak"
+          eyebrow="What Readers &amp; Clients Say"
+          title="Real Proof from Real People"
           align="center"
           id="testimonials-heading"
         />

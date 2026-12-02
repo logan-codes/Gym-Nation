@@ -69,9 +69,9 @@ export function GallerySection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <SectionHeader
-            eyebrow="Transformation Gallery"
-            title="Inside GYM NATION"
-            subtitle="45 documented client transformations from our KK Nagar &amp; Puthur branches. Hover to pause, click any photo to inspect."
+            eyebrow="Case Study Gallery"
+            title="300+ Documented Results."
+            subtitle="45 published client transformation case studies by Coach Dharun. Hover to pause, click any photo to inspect."
             id="gallery-heading"
           />
 
@@ -312,7 +312,7 @@ export function GallerySection() {
                     size="sm"
                     className="bg-gold font-display font-bold uppercase text-xs text-background-alt hover:bg-gold-light"
                   >
-                    <a href="/#contact">Start Transformation</a>
+                    <a href="/#articles">Read the Case Study</a>
                   </Button>
                 </div>
               </div>

@@ -176,7 +176,7 @@ export function CalculatorsSection() {
           transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <SectionHeader
-            eyebrow="Precision Performance Tools"
+            eyebrow="Free Tools from Coach Dharun"
             title="Calculate Your Physique Metrics"
             subtitle="Measure where you stand today and calculate the exact daily macronutrient blueprint required to hit your dream physique with Coach Dharun."
             id="calculators-heading"
@@ -421,8 +421,8 @@ export function CalculatorsSection() {
                   asChild
                   className="w-full bg-gold text-background-alt font-semibold hover:bg-gold-light shadow-[0_0_20px_rgba(212,175,55,0.25)]"
                 >
-                  <Link href="/book" className="flex items-center justify-center gap-2">
-                    Book Transformation Session with Coach Dharun
+                  <Link href="/#articles" className="flex items-center justify-center gap-2">
+                    Read Fat Loss &amp; Muscle Guides
                     <ArrowRight size={16} />
                   </Link>
                 </Button>
@@ -643,8 +643,8 @@ export function CalculatorsSection() {
                   asChild
                   className="w-full bg-gold text-background-alt font-semibold hover:bg-gold-light shadow-[0_0_20px_rgba(212,175,55,0.25)]"
                 >
-                  <Link href="/book" className="flex items-center justify-center gap-2">
-                    Get Custom Meal &amp; Workout Plan
+                  <Link href="/#articles" className="flex items-center justify-center gap-2">
+                    Read Complete TDEE &amp; Nutrition Guide
                     <ArrowRight size={16} />
                   </Link>
                 </Button>

@@ -3,81 +3,63 @@
 import { useRef } from "react"
 import Image from "next/image"
 import { motion, useInView, type Variants } from "framer-motion"
-import { Clock, Users, Zap, ArrowRight } from "lucide-react"
+import { BookOpen, ArrowRight } from "lucide-react"
 import { SectionHeader } from "@/components/ui/section-header"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
-const programs = [
+const topics = [
   {
-    id: "weight-training",
+    id: "strength",
     eyebrow: "Strength",
     name: "Weight Training",
     description:
-      "Build real strength with expert-guided weight training. Progressive overload, proper form correction, and personalised plans for beginners to advanced lifters.",
-    duration: "Ongoing",
-    groupSize: "Group & 1-on-1",
-    level: "All levels",
+      "Guides on progressive overload, compound lifts, and periodization. Learn how to build real strength and muscle without joint pain or injury.",
     highlight: true,
     image: "/images/services/service-3.jpg",
   },
   {
-    id: "body-transformation",
-    eyebrow: "Flagship Program",
-    name: "90-Day Body Transformation",
+    id: "fat-loss",
+    eyebrow: "Fat Loss",
+    name: "Fat Loss & Recomposition",
     description:
-      "Our signature Fat-to-Fit program. Custom diet plan + intensive training for 90 days. Over 300 success stories in Trichy. Starting at \u20B97,777.",
-    duration: "90 Days",
-    groupSize: "Small group",
-    level: "All levels",
+      "The science of sustainable cutting and body recomposition — calorie deficits, HIIT strategies, and why crash diets always fail.",
     highlight: false,
     image: "/images/services/service-1.jpg",
   },
   {
-    id: "personal-training",
-    eyebrow: "1-on-1",
-    name: "Personal Training",
+    id: "transformation",
+    eyebrow: "Case Studies",
+    name: "Transformation Stories",
     description:
-      "One-on-one expert coaching with personalised workouts, nutrition guidance, and real-time form correction from our certified personal trainers.",
-    duration: "Per session",
-    groupSize: "Strictly 1-on-1",
-    level: "All levels",
+      "Real client case studies with data, timelines, and lessons. Documented transformations coached by Dharun — fat loss, muscle gain, health reversals.",
     highlight: false,
     image: "/images/services/service-4.jpg",
   },
   {
     id: "cardio",
     eyebrow: "Cardio",
-    name: "Cardio Training",
+    name: "Cardio & Endurance",
     description:
-      "Dedicated cardio zone with modern equipment. Structured HIIT and steady-state programs to burn fat, improve endurance, and boost cardiovascular health.",
-    duration: "Per session",
-    groupSize: "Open floor",
-    level: "All levels",
+      "HIIT vs LISS, heart health, marathon conditioning, and dedicated cardio protocols to burn fat and improve cardiovascular performance.",
     highlight: false,
     image: "/images/services/service-2.jpg",
   },
   {
-    id: "online",
-    eyebrow: "Remote",
-    name: "Online Coaching",
+    id: "nutrition",
+    eyebrow: "Nutrition",
+    name: "Nutrition & Macros",
     description:
-      "Train anywhere in the world with a custom plan. Includes workout programming, diet plan, weekly check-ins, and direct coach access via WhatsApp.",
-    duration: "Ongoing",
-    groupSize: "Remote 1-on-1",
-    level: "All levels",
+      "Practical meal planning without crash diets. TDEE calculation, macro splitting, and eating strategies built for real Indian lifestyles.",
     highlight: false,
     image: "/images/about/aboutGym.jpg",
   },
   {
-    id: "yoga",
+    id: "recovery",
     eyebrow: "Wellness",
-    name: "Yoga & Zumba Classes",
+    name: "Recovery & Mobility",
     description:
-      "Structured yoga and Zumba classes for flexibility, mental wellness, and active recovery. Expert-led sessions for all fitness backgrounds.",
-    duration: "Per class",
-    groupSize: "Group class",
-    level: "All levels",
+      "Active recovery, flexibility training, yoga integration, and mobility protocols for long-term training sustainability and injury prevention.",
     highlight: false,
     image: "/images/services/service-5.jpg",
   },
@@ -105,16 +87,16 @@ export function ProgramsSection() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <SectionHeader
-          eyebrow="Programs & Services"
-          title="Find Your Program"
-          subtitle="From monthly memberships to intensive transformation programs — GYM NATION has the right plan for every fitness goal."
+          eyebrow="Content Categories"
+          title="Topics I Cover"
+          subtitle="Explore fitness articles, transformation case studies, and evidence-based nutrition guides — all written by Coach Dharun."
           id="programs-heading"
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {programs.map(
+          {topics.map(
             (
-              { id, eyebrow, name, description, duration, groupSize, level, highlight, image },
+              { id, eyebrow, name, description, highlight, image },
               i,
             ) => (
               <motion.article
@@ -128,13 +110,13 @@ export function ProgramsSection() {
                     ? "border-gold/40 bg-card gold-glow"
                     : "border-gold/10 bg-card gold-glow-hover"
                 }`}
-                aria-label={`${name} program`}
+                aria-label={`${name} topic`}
               >
                 {highlight && (
                   <div className="absolute top-0 left-0 right-0 z-10 h-1 bg-gold-gradient" />
                 )}
 
-                {/* Program image thumbnail */}
+                {/* Topic image thumbnail */}
                 {image && (
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-background-alt">
                     <Image
@@ -160,32 +142,15 @@ export function ProgramsSection() {
                     dangerouslySetInnerHTML={{ __html: description }}
                   />
 
-                  <dl className="mt-6 flex flex-wrap gap-4 border-t border-gold/10 pt-5">
-                    <div className="flex items-center gap-2">
-                      <Clock size={13} className="text-gold-muted" aria-hidden="true" />
-                      <dt className="sr-only">Duration</dt>
-                      <dd className="font-sans text-xs text-muted-foreground">{duration}</dd>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users size={13} className="text-gold-muted" aria-hidden="true" />
-                      <dt className="sr-only">Group size</dt>
-                      <dd className="font-sans text-xs text-muted-foreground">{groupSize}</dd>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Zap size={13} className="text-gold-muted" aria-hidden="true" />
-                      <dt className="sr-only">Level</dt>
-                      <dd className="font-sans text-xs text-muted-foreground">{level}</dd>
-                    </div>
-                  </dl>
-
                   <div className="mt-5">
                     <Button
                       asChild
                       variant="ghost"
                       className="group/btn -ml-2 px-2 py-1 font-sans text-xs text-gold-muted hover:text-gold hover:bg-gold/5"
                     >
-                      <Link href="/book" className="flex items-center gap-1.5">
-                        Book Program
+                      <Link href="/#articles" className="flex items-center gap-1.5">
+                        <BookOpen size={12} className="text-gold-muted" aria-hidden="true" />
+                        Read Articles
                         <ArrowRight
                           size={12}
                           className="transition-transform duration-200 group-hover/btn:translate-x-1"
@@ -211,7 +176,7 @@ export function ProgramsSection() {
             size="lg"
             className="bg-gold px-10 font-sans font-semibold text-background-alt hover:bg-gold-light shadow-[0_0_20px_rgba(212,175,55,0.25)]"
           >
-            <Link href="/#contact">Enquire About Membership</Link>
+            <Link href="/#articles">Explore All Articles</Link>
           </Button>
         </motion.div>
       </div>

@@ -4,85 +4,83 @@ import { useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion, useInView, type Variants } from "framer-motion"
-import { Award, Dumbbell, Flame, Trophy, Users, ShieldCheck, ArrowRight } from "lucide-react"
-import { YoutubeIcon, InstagramIcon } from "@/components/ui/social-icons"
-import { SectionHeader } from "@/components/ui/section-header"
+import { Award, Dumbbell, Flame, Trophy, Users, ShieldCheck, ArrowRight, BookOpen, Sparkles } from "lucide-react"
+import { InstagramIcon } from "@/components/ui/social-icons"
 import { Button } from "@/components/ui/button"
 import { CounterBadge } from "@/components/ui/animated-counter"
 
-const stats = [
+const milestones = [
   {
-    icon: Users,
-    value: "300+",
-    label: "Lives Transformed",
-    detail: "Documented in Trichy",
+    year: "2018",
+    title: "Bishop Heber College Coach",
+    description: "Trained collegiate athletes and faculty with biomechanics-first protocols.",
   },
   {
-    icon: Dumbbell,
-    value: "30+",
-    label: "Imported Equipment",
-    detail: "KK Nagar & Puthur",
+    year: "2020",
+    title: "Gym Nation Founded",
+    description: "Built Trichy's most equipped strength facility in KK Nagar & Puthur.",
   },
   {
-    icon: InstagramIcon,
-    value: "500K+",
-    label: "Social Followers",
-    detail: "Millions of views",
+    year: "2023",
+    title: "National Brand Partnerships",
+    description: "Official sponsored athlete & educator for Myprotein India and FuelOne.",
   },
   {
-    icon: Trophy,
-    value: "2",
-    label: "Branches in Trichy",
-    detail: "KK Nagar (Biggest) & Puthur",
+    year: "2026",
+    title: "500K+ Digital Community",
+    description: "Publishing weekly evidence-based fitness journals and transformation guides.",
   },
 ]
 
 const partners = [
-  "Myprotein India",
-  "FuelOne",
-  "The Dr Choice",
-  "Bishop Heber College (Ex-Trainer)",
+  "Myprotein India Partner",
+  "FuelOne Official Athlete",
+  "The Dr Choice Partner",
+  "Head Coach at Gym Nation",
 ]
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 0, y: 28 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.75, ease: [0.25, 0.1, 0.25, 1] as const, delay: i * 0.1 },
+    transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: i * 0.1 },
   }),
 }
 
 export function AboutSection() {
   const ref = useRef<HTMLElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-12%" })
+  const isInView = useInView(ref, { once: true, margin: "-10%" })
 
   return (
     <section
-      id="ourstory"
+      id="about"
       ref={ref}
-      className="section-pad bg-background"
+      className="section-pad bg-background relative overflow-hidden"
       aria-labelledby="about-heading"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      {/* Ambient background glow */}
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-gold/5 blur-[140px] pointer-events-none" />
+
+      <div className="mx-auto max-w-7xl px-6 lg:px-10 relative z-10">
         
-        {/* Grid: Bio Left, Solo Trainer Visual Right */}
+        {/* Grid: Story Left, Portrait & Timeline Right */}
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           
-          {/* Left Column — Founder & Story */}
-          <div className="lg:col-span-7">
+          {/* Left Column — Founder Voice & Editorial Bio */}
+          <div className="lg:col-span-7 space-y-6">
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+              transition={{ duration: 0.8 }}
             >
               <div className="flex items-center gap-2 mb-3">
-                <Flame size={15} className="text-power-red" />
-                <p className="eyebrow text-gold">Our Story &amp; Founder</p>
+                <Flame size={15} className="text-gold fill-current" />
+                <p className="eyebrow text-gold">The Mind Behind the Method</p>
               </div>
               <h2
                 id="about-heading"
-                className="font-display text-4xl font-black uppercase tracking-tight text-foreground sm:text-5xl lg:text-6xl leading-[0.96]"
+                className="font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-foreground leading-[0.96]"
               >
                 Meet Coach Dharun <br />
                 <span className="text-gold-shimmer">— The Golden Boy of Trichy</span>
@@ -90,112 +88,115 @@ export function AboutSection() {
               <div className="mt-4 iron-rule" aria-hidden="true" />
             </motion.div>
 
-            {/* Quote */}
+            {/* Editorial Quote */}
             <motion.blockquote
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, x: -20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
-              className="mt-8 border-l-4 border-gold pl-5 bg-card/40 py-3 rounded-r-sm"
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="border-l-4 border-gold pl-5 bg-card/60 py-4 rounded-r-xl shadow-sm backdrop-blur-sm"
             >
-              <p className="font-display text-xl font-bold uppercase leading-snug text-foreground/90 lg:text-2xl">
-                &ldquo;My mission is simple — make Trichy healthier, stronger, and unstoppable.&rdquo;
+              <p className="font-display text-xl sm:text-2xl font-bold uppercase leading-snug text-foreground/95">
+                &ldquo;I believe fitness is a science, not a sacrifice. That&apos;s why I write and teach.&rdquo;
               </p>
               <footer className="mt-2">
                 <p className="eyebrow text-gold-muted">
-                  — Dharneshvar Vetrivelan (Coach Dharun), Founder &amp; Head Coach
+                  — Dharneshvar Vetrivelan (Coach Dharun)
                 </p>
               </footer>
             </motion.blockquote>
 
-            {/* Bio paragraphs from old site */}
+            {/* Bio Narrative */}
             <motion.div
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, x: -20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.25 }}
-              className="mt-6 space-y-4 font-sans text-base leading-relaxed text-muted-foreground"
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="space-y-4 font-sans text-base leading-relaxed text-muted-foreground"
             >
               <p>
-                <strong className="text-foreground">Dharneshvar Vetrivelan</strong>, widely known across Tamil Nadu as <strong className="text-gold">Coach Dharun</strong>, is the founder of <strong className="text-foreground">Gym Nation Trichy</strong> — home to the biggest gym in KK Nagar and an elite branch in Puthur.
+                <strong className="text-foreground">Dharneshvar Vetrivelan</strong>, known widely across Tamil Nadu as <strong className="text-gold">Coach Dharun</strong>, is a fitness author, transformation coach, and biomechanics educator dedicated to debunking fitness myths.
               </p>
               <p>
-                With a background as a dedicated <strong className="text-foreground">Gym Trainer at Bishop Heber College</strong>, Coach Dharun has committed his career to transforming Trichy&apos;s fitness culture through science-backed training, progressive overload, and disciplined nutrition.
+                After coaching student athletes at <strong className="text-foreground">Bishop Heber College</strong>, he went on to build a digital community of over <strong className="text-foreground">500,000 followers</strong> on Instagram and publish dozens of evidence-based training breakdowns.
               </p>
               <p>
-                Under his direct mentorship, Gym Nation has achieved <strong className="text-foreground">300+ documented transformations</strong>. His digital community of <strong className="text-foreground">500,000+ followers</strong> and millions of video views makes him one of Tamil Nadu&apos;s most trusted fitness creators.
+                His mission is radical transparency: showing the exact calories, sets, reps, and timelines behind real client results without selling false promises or unsafe shortcuts.
               </p>
             </motion.div>
 
-            {/* Official Partnerships / Sponsor Tags */}
+            {/* Credentials Row */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.35 }}
-              className="mt-8 pt-6 border-t border-gold/15"
+              className="pt-4 border-t border-gold/15"
             >
               <p className="eyebrow text-foreground/70 mb-3 flex items-center gap-1.5">
                 <Award size={14} className="text-gold" />
-                Trusted Partnerships &amp; Credentials
+                Verified Partnerships &amp; Credentials
               </p>
               <div className="flex flex-wrap gap-2.5">
                 {partners.map((partner) => (
                   <span
                     key={partner}
-                    className="inline-flex items-center gap-1.5 rounded-sm border border-gold/30 bg-card px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-gold shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-card px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-gold shadow-sm"
                   >
-                    <ShieldCheck size={12} className="text-gold-muted" />
+                    <ShieldCheck size={13} className="text-gold-muted" />
                     {partner}
                   </span>
                 ))}
               </div>
             </motion.div>
 
-            {/* Action buttons */}
+            {/* Action Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.45 }}
-              className="mt-8 flex items-center gap-4"
+              className="pt-2 flex flex-wrap items-center gap-4"
             >
-              <Button asChild className="bg-gold font-display font-bold uppercase tracking-wider text-background-alt hover:bg-gold-light">
-                <Link href="/#contact">
-                  Train With Coach Dharun
-                  <ArrowRight size={15} className="ml-1.5" />
+              <Button asChild className="bg-gold px-7 py-6 font-display font-bold uppercase tracking-wider text-xs text-background-alt hover:bg-gold-light shadow-md">
+                <Link href="/#articles">
+                  Read My Guides
+                  <ArrowRight size={14} className="ml-1.5" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="border-gold/25 font-display uppercase tracking-wider text-foreground hover:border-gold/50 hover:bg-gold/5">
-                <Link href="/#content">
-                  Watch Training Videos
-                </Link>
+              <Button asChild variant="outline" className="border-gold/30 px-6 py-6 font-display uppercase tracking-wider text-xs text-foreground hover:border-gold hover:bg-gold/10">
+                <a
+                  href="https://www.instagram.com/powerhouse_of_coachdharun/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Follow on Instagram
+                </a>
               </Button>
             </motion.div>
           </div>
 
-          {/* Right Column — Solo Trainer Photo & Stats */}
-          <div className="lg:col-span-5 flex flex-col items-center">
+          {/* Right Column — Photo Card & Career Timeline */}
+          <div className="lg:col-span-5 space-y-8">
             
-            {/* Solo Trainer Photo Card from Old Site */}
+            {/* Solo Portrait Card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
-              className="group relative w-full overflow-hidden rounded-lg border border-gold/25 bg-card shadow-2xl"
+              transition={{ duration: 0.9, delay: 0.2 }}
+              className="group relative overflow-hidden rounded-2xl border-2 border-gold/30 bg-card shadow-2xl"
             >
-              {/* Photo */}
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-background-alt">
                 <Image
                   src="/images/about/ourstory.jpg"
-                  alt="Coach Dharun — Founder of GYM NATION Trichy"
+                  alt="Coach Dharun — The Golden Boy of Trichy"
                   fill
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   priority
                 />
                 
-                {/* Vignette overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background-alt/95 via-transparent to-background-alt/20" />
-                
+                {/* Dark gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background-alt via-transparent to-transparent opacity-80" />
+
                 {/* Top Badge */}
-                <div className="absolute top-4 left-4 rounded-sm bg-background-alt/85 px-3 py-1 border border-gold/30 backdrop-blur-md">
+                <div className="absolute top-4 left-4 rounded-full bg-background-alt/90 px-3.5 py-1 border border-gold/40 backdrop-blur-md">
                   <p className="font-display text-xs font-bold uppercase tracking-wider text-gold">
                     Coach Dharun
                   </p>
@@ -203,50 +204,40 @@ export function AboutSection() {
               </div>
 
               {/* Bottom Card Strip */}
-              <div className="border-t border-gold/20 bg-background-alt/90 p-5 backdrop-blur-sm">
+              <div className="border-t border-gold/20 bg-background-alt/95 p-5 backdrop-blur-sm">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-display text-xl font-bold uppercase tracking-wide text-foreground">
+                    <p className="font-display text-lg font-bold uppercase tracking-wide text-foreground">
                       Dharneshvar Vetrivelan
                     </p>
-                    <p className="eyebrow text-gold">
-                      The Golden Boy of Trichy
+                    <p className="eyebrow text-gold text-[10px]">
+                      Fitness Author · Transformation Coach
                     </p>
                   </div>
-                  <span className="rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold text-gold border border-gold/20">
-                    Founder
+                  <span className="rounded-full bg-gold/10 px-3 py-1 text-xs font-bold text-gold border border-gold/30">
+                    500K+
                   </span>
                 </div>
               </div>
             </motion.div>
 
-            {/* 4 Platform Stats below Trainer Photo */}
-            <div className="mt-6 grid grid-cols-2 gap-3 w-full">
-              {stats.map(({ icon: Icon, value, label, detail }, i) => (
-                <motion.div
-                  key={label}
-                  custom={i}
-                  variants={fadeUp}
-                  initial="hidden"
-                  animate={isInView ? "visible" : "hidden"}
-                  className="rounded-sm border border-gold/15 bg-card/70 p-4 transition-all duration-300 hover:border-gold/40 hover:bg-card gold-glow-hover"
-                >
-                  <Icon
-                    size={18}
-                    className="mb-2 text-gold"
-                    aria-hidden="true"
-                  />
-                  <p className="font-display text-2xl font-black text-gold">
-                    <CounterBadge text={value} />
-                  </p>
-                  <p className="font-sans text-xs font-semibold text-foreground">
-                    {label}
-                  </p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
-                    {detail}
-                  </p>
-                </motion.div>
-              ))}
+            {/* Career Timeline */}
+            <div className="rounded-2xl border border-gold/20 bg-card/70 p-6 backdrop-blur-md space-y-4">
+              <p className="font-display text-xs font-bold uppercase tracking-wider text-gold flex items-center gap-1.5">
+                <Sparkles size={13} />
+                Coaching Journey &amp; Milestones
+              </p>
+              <div className="space-y-3">
+                {milestones.map((m) => (
+                  <div key={m.year} className="flex items-start gap-3 border-l-2 border-gold/30 pl-3.5 py-1">
+                    <span className="font-mono text-xs font-bold text-gold shrink-0">{m.year}</span>
+                    <div>
+                      <p className="font-display text-xs font-bold uppercase text-foreground">{m.title}</p>
+                      <p className="text-[11px] text-muted-foreground">{m.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
           </div>
